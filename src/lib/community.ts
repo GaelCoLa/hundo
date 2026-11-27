@@ -51,6 +51,15 @@ export function usernameQuery(q: string): string | null {
   return /^[a-z0-9_]+$/.test(lower) ? lower : null;
 }
 
+/**
+ * Puestos de una lista ya ordenada de mayor a menor, con empates: dos juegos con
+ * 90 comparten el #2 y el siguiente es #4 (igual que genre_rank en la base).
+ */
+export function rankWithTies(sortedScores: number[]): number[] {
+  // El puesto de cada nota es la posición de su PRIMERA aparición (+1).
+  return sortedScores.map((score) => sortedScores.indexOf(score) + 1);
+}
+
 /** Década de la URL (?decade=1990): de 1970 a la década actual; si no, null (todas). */
 export function parseDecade(v: unknown, now: Date): number | null {
   if (typeof v !== "string" || !/^\d{4}$/.test(v)) return null;

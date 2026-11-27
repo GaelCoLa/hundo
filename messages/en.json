@@ -136,7 +136,8 @@
     "deleteExplain": "Deleting your account removes your profile, all your ratings and reviews, your helpful votes, who you follow and your Top 5. This can't be undone.",
     "deleteConfirmLabel": "Type your username ({username}) to confirm",
     "deleteButton": "Delete my account",
-    "deleting": "Deleting…"
+    "deleting": "Deleting…",
+    "ordinal": "#{pos}"
   },
   "search": {
     "title": "Games",
@@ -225,7 +226,8 @@
     "follow": "Follow",
     "following": "Following",
     "followers": "{count, plural, one {follower} other {followers}}",
-    "followingCount": "Follows {count, plural, one {# player} other {# players}}"
+    "followingCount": "Follows {count, plural, one {# player} other {# players}}",
+    "failed": "Couldn't do that. Try again."
   },
   "reviewsPage": {
     "title": "Reviews",
@@ -313,7 +315,8 @@
     "moderatedTitle": "Currently moderated",
     "moderatedEmpty": "No hidden reviews or suspended accounts.",
     "hiddenReview": "Hidden review",
-    "suspendedUser": "Suspended account"
+    "suspendedUser": "Suspended account",
+    "failed": "That action couldn't be completed. Try again."
   },
   "follows": {
     "followersTitle": "Followers",

@@ -3,6 +3,8 @@
 // quien llama es administrador (si no, la base responde "forbidden"). El
 // chequeo de acá es una segunda capa y evita llamadas inútiles.
 import { refresh } from "next/cache";
+import { redirect } from "next/navigation";
+import { getLocale } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth";
 
@@ -11,7 +13,11 @@ async function adminRpc(fn: string, args: Record<string, unknown>): Promise<void
   if (!user?.isAdmin) return;
   const supabase = await createClient();
   const { error } = await supabase.rpc(fn, args);
-  if (error) console.error(`${fn} failed`, error.code, error.message);
+  if (error) {
+    console.error(`${fn} failed`, error.code, error.message);
+    // Volver al panel con un aviso visible (si no, parecería que no pasó nada).
+    redirect(`/${await getLocale()}/admin?failed=1`);
+  }
   refresh();
 }
 

@@ -40,7 +40,7 @@ export async function ReviewList({ gameId, slug, sort }: Props) {
         <ul className="flex flex-col gap-4">
           {reviews.map((r) => (
             <li key={r.id}>
-              <ReviewCard review={r} viewerId={viewer?.id ?? null} likedByViewer={liked.has(r.id)} path={path} />
+              <ReviewCard review={r} viewerId={viewer?.id ?? null} likedByViewer={liked.has(r.id)} canReport={!!viewer && !viewer.isSuspended} path={path} />
             </li>
           ))}
         </ul>

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { escapeLike, isTopReviewer, parseDecade, pickGenre, usernameQuery, parseBefore, parsePage, parseReviewSort, TOP_REVIEWER_MIN } from "@/lib/community";
+import { escapeLike, isTopReviewer, parseDecade, pickGenre, rankWithTies, usernameQuery, parseBefore, parsePage, parseReviewSort, TOP_REVIEWER_MIN } from "@/lib/community";
 
 describe("isTopReviewer", () => {
   test("hacen falta 50 'útil' recibidos (spec §5.3)", () => {
@@ -92,5 +92,13 @@ describe("parseDecade", () => {
     expect(parseDecade("x", now)).toBeNull();
     expect(parseDecade(undefined, now)).toBeNull();
     expect(parseDecade(["1990"], now)).toBeNull();
+  });
+});
+
+describe("rankWithTies", () => {
+  test("los empates comparten puesto y el siguiente salta (como genre_rank en la base)", () => {
+    expect(rankWithTies([95, 90, 90, 80])).toEqual([1, 2, 2, 4]);
+    expect(rankWithTies([70, 70, 70])).toEqual([1, 1, 1]);
+    expect(rankWithTies([])).toEqual([]);
   });
 });

@@ -67,7 +67,7 @@ async function ReviewsFeed({ searchParams }: { searchParams: SearchParams }) {
         <StaggerList className="flex flex-col gap-4">
           {reviews.map((r) => (
             <StaggerItem key={r.id}>
-              <ReviewCard review={r} viewerId={viewer?.id ?? null} likedByViewer={liked.has(r.id)} path={path} showGame />
+              <ReviewCard review={r} viewerId={viewer?.id ?? null} likedByViewer={liked.has(r.id)} canReport={!!viewer && !viewer.isSuspended} path={path} showGame />
             </StaggerItem>
           ))}
         </StaggerList>

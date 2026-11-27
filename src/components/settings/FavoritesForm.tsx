@@ -30,7 +30,7 @@ export function FavoritesForm({ options, current }: Props) {
         <form action={action} className="flex flex-col gap-3">
           {[1, 2, 3, 4, 5].map((pos) => (
             <label key={pos} className="flex items-center gap-3">
-              <span className="w-8 font-display text-2xl font-black text-muted">{pos}.º</span>
+              <span className="w-8 font-display text-2xl font-black text-muted">{t("ordinal", { pos })}</span>
               <select
                 name={`fav${pos}`}
                 value={picked[pos - 1]}

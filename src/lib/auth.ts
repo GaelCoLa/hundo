@@ -11,6 +11,8 @@ export type CurrentUser = {
   email: string;
   username: string;
   isAdmin: boolean;
+  /** Cuenta suspendida por moderación: puede leer, no participar. */
+  isSuspended: boolean;
   /** Ruta del avatar en Storage (o null). */
   avatarUrl: string | null;
 };
@@ -28,7 +30,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("username, is_admin, avatar_url")
+    .select("username, is_admin, is_suspended, avatar_url")
     .eq("id", claims.sub)
     .single();
   if (!profile) return null;
@@ -38,6 +40,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     email: typeof claims.email === "string" ? claims.email : "",
     username: profile.username,
     isAdmin: profile.is_admin,
+    isSuspended: profile.is_suspended,
     avatarUrl: profile.avatar_url,
   };
 });

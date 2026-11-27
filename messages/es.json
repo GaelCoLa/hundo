@@ -136,7 +136,8 @@
     "deleteExplain": "Borrar tu cuenta elimina tu perfil, todas tus calificaciones y reseñas, tus votos de útil, a quién seguís y tu Top 5. No se puede deshacer.",
     "deleteConfirmLabel": "Escribí tu nombre de usuario ({username}) para confirmar",
     "deleteButton": "Borrar mi cuenta",
-    "deleting": "Borrando…"
+    "deleting": "Borrando…",
+    "ordinal": "{pos}.º"
   },
   "search": {
     "title": "Juegos",
@@ -225,7 +226,8 @@
     "follow": "Seguir",
     "following": "Siguiendo",
     "followers": "{count, plural, one {seguidor} other {seguidores}}",
-    "followingCount": "Sigue a {count, plural, one {# jugador} other {# jugadores}}"
+    "followingCount": "Sigue a {count, plural, one {# jugador} other {# jugadores}}",
+    "failed": "No se pudo. Probá de nuevo."
   },
   "reviewsPage": {
     "title": "Reseñas",
@@ -313,7 +315,8 @@
     "moderatedTitle": "Moderado ahora",
     "moderatedEmpty": "No hay reseñas ocultas ni cuentas suspendidas.",
     "hiddenReview": "Reseña oculta",
-    "suspendedUser": "Cuenta suspendida"
+    "suspendedUser": "Cuenta suspendida",
+    "failed": "La acción no se pudo completar. Probá de nuevo."
   },
   "follows": {
     "followersTitle": "Seguidores",

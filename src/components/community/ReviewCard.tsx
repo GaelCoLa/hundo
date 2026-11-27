@@ -17,12 +17,14 @@ type Props = {
   /** Quién mira: null si no inició sesión. */
   viewerId: string | null;
   likedByViewer: boolean;
+  /** Si quien mira puede reportar (con sesión y sin estar suspendido). */
+  canReport?: boolean;
   /** A dónde volver después de iniciar sesión para votar. */
   path: string;
   showGame?: boolean;
 };
 
-export async function ReviewCard({ review: r, viewerId, likedByViewer, path, showGame = false }: Props) {
+export async function ReviewCard({ review: r, viewerId, likedByViewer, path, showGame = false, canReport = false }: Props) {
   const [t, tc, format] = await Promise.all([getTranslations("game"), getTranslations("community"), getFormatter()]);
   const category = getScaleCategory(r.score);
   const meta = [
@@ -74,7 +76,7 @@ export async function ReviewCard({ review: r, viewerId, likedByViewer, path, sho
         )}
         {own || !viewerId ? <span>{tc("helpfulCount", { count: r.helpfulCount })}</span> : null}
         {/* Reportar: solo con sesión y en reseñas ajenas. */}
-        {viewerId && !own ? (
+        {viewerId && !own && canReport ? (
           <span className="ml-auto">
             <ReportButton ratingId={r.id} />
           </span>

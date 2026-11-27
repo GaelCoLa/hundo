@@ -11,7 +11,7 @@ import { StaggerItem, StaggerList } from "@/components/motion/Stagger";
 import { RankedGameRow } from "@/components/games/RankedGameRow";
 import { Link } from "@/i18n/navigation";
 import { getGenres, getMostReviewed, getTopRated } from "@/lib/explore";
-import { parseDecade, pickGenre } from "@/lib/community";
+import { parseDecade, pickGenre, rankWithTies } from "@/lib/community";
 import { LinkPending } from "@/components/LinkPending";
 
 export default async function GamesPage({ searchParams }: PageProps<"/[locale]/games">) {
@@ -81,6 +81,8 @@ async function Explore({ genreParam, decadeParam }: { genreParam: unknown; decad
   const now = new Date();
   const decade = parseDecade(decadeParam, now);
   const [topRated, mostReviewed] = await Promise.all([getTopRated(genre, decade), getMostReviewed()]);
+  // Dos juegos con la misma nota comparten puesto (igual que en la ficha).
+  const ranks = rankWithTies(topRated.map((g) => g.communityScore ?? 0));
   // Décadas desde 1970 hasta la actual, para los botones de filtro.
   const decades = Array.from({ length: Math.floor(now.getUTCFullYear() / 10) - 196 }, (_, i) => 1970 + i * 10);
   // Link que conserva el otro filtro (género y década se combinan).
@@ -138,7 +140,7 @@ async function Explore({ genreParam, decadeParam }: { genreParam: unknown; decad
           <StaggerList key={`${genre ?? "all"}-${decade ?? "all"}`} className="flex flex-col gap-2">
             {topRated.map((g, i) => (
               <StaggerItem key={g.id}>
-                <RankedGameRow game={g} position={i + 1} />
+                <RankedGameRow game={g} position={ranks[i]!} />
               </StaggerItem>
             ))}
           </StaggerList>

@@ -39,18 +39,18 @@ type Moderated = {
   game_name: string | null;
 };
 
-export default function AdminPage() {
+export default function AdminPage({ searchParams }: PageProps<"/[locale]/admin">) {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 pb-20 pt-6 sm:px-8 sm:pt-10">
       <Suspense fallback={<div className="h-64 rounded-[20px] bg-surface" aria-busy="true" />}>
-        <Panel />
+        <Panel searchParams={searchParams} />
       </Suspense>
     </main>
   );
 }
 
-async function Panel() {
-  const user = await getCurrentUser();
+async function Panel({ searchParams }: { searchParams: PageProps<"/[locale]/admin">["searchParams"] }) {
+  const [user, query] = await Promise.all([getCurrentUser(), searchParams]);
   if (!user?.isAdmin) notFound();
   const [t, tr, format, supabase] = await Promise.all([getTranslations("admin"), getTranslations("report"), getFormatter(), createClient()]);
   const [open, moderatedRes] = await Promise.all([supabase.rpc("open_reports"), supabase.rpc("moderated_content")]);
@@ -67,6 +67,11 @@ async function Panel() {
         <h1 className="font-display text-6xl font-black uppercase leading-[0.9]">{t("title")}</h1>
         <p className="text-soft">{t("pending", { count: reports.length })}</p>
       </header>
+      {query.failed ? (
+        <p role="alert" className="rounded-[14px] border border-scale-mediocre/60 bg-scale-mediocre/10 p-4 text-sm font-semibold text-scale-mediocre">
+          {t("failed")}
+        </p>
+      ) : null}
 
       {reports.length === 0 ? (
         <p className="rounded-[20px] bg-surface p-6 text-soft">{t("empty")}</p>

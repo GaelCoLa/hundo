@@ -127,6 +127,9 @@ export async function deleteAccount(lang: string, _prev: DeleteState, formData: 
 
   const supabase = await createClient();
   // Fotos de perfil (la carpeta del usuario). Si falla, solo quedan archivos huérfanos.
+  // Primero se desvincula la foto: si después falla el borrado de la cuenta, el
+  // perfil no queda apuntando a un archivo que ya no existe.
+  if (user.avatarUrl) await supabase.from("profiles").update({ avatar_url: null }).eq("id", user.id);
   const { data: files } = await supabase.storage.from("avatars").list(user.id);
   if (files && files.length > 0) await supabase.storage.from("avatars").remove(files.map((f) => `${user.id}/${f.name}`));
 
