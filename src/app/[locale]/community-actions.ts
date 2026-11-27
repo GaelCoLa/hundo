@@ -73,3 +73,13 @@ export async function toggleBacklog(gameId: number, add: boolean): Promise<{ ok:
   refresh();
   return { ok: true };
 }
+
+/** Marca todas mis notificaciones como leídas (al abrir /notifications). */
+export async function markAllRead(): Promise<void> {
+  const user = await getCurrentUser();
+  if (!user) return;
+  const supabase = await createClient();
+  const { error } = await supabase.from("notifications").update({ read_at: new Date().toISOString() }).eq("user_id", user.id).is("read_at", null);
+  if (error) console.error("markAllRead failed", error.code, error.message);
+  refresh();
+}

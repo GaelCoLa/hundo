@@ -334,5 +334,15 @@
     "seeAll": "Ver todos",
     "empty": "Todavía no anotó juegos para jugar.",
     "pageTitle": "Quiero jugar"
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "bell": "Notificaciones",
+    "bellUnread": "{count, plural, one {# notificación sin leer} other {# notificaciones sin leer}}",
+    "empty": "No tenés notificaciones. Cuando alguien marque útil una reseña tuya o empiece a seguirte, aparece acá.",
+    "helpful": "A @{user} le resultó útil tu reseña de {game}",
+    "follow": "@{user} empezó a seguirte",
+    "hidden": "Un moderador ocultó tu reseña de {game}",
+    "unread": "Sin leer"
   }
 }

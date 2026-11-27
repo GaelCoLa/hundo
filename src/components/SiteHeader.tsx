@@ -12,6 +12,7 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 import { SearchBox } from "./games/SearchBox";
 import { AccountMenu } from "./AccountMenu";
 import { Avatar } from "./Avatar";
+import { NotificationBell } from "./NotificationBell";
 
 export async function SiteHeader() {
   const t = await getTranslations("nav");
@@ -57,6 +58,8 @@ async function AccountButton() {
   }
 
   return (
+    <div className="flex items-center gap-2">
+    <NotificationBell userId={user.id} />
     <AccountMenu
       label={t("accountMenu")}
       summary={
@@ -76,5 +79,6 @@ async function AccountButton() {
         </button>
       </form>
     </AccountMenu>
+    </div>
   );
 }

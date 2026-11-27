@@ -334,5 +334,15 @@
     "seeAll": "See all",
     "empty": "No games on the list yet.",
     "pageTitle": "Want to play"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "bell": "Notifications",
+    "bellUnread": "{count, plural, one {# unread notification} other {# unread notifications}}",
+    "empty": "No notifications yet. When someone finds your review helpful or follows you, it shows up here.",
+    "helpful": "@{user} found your review of {game} helpful",
+    "follow": "@{user} started following you",
+    "hidden": "A moderator hid your review of {game}",
+    "unread": "Unread"
   }
 }
