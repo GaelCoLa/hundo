@@ -109,7 +109,7 @@ async function Profile({ params, searchParams }: Props) {
   const cat = SCALE.some((c) => c.key === catParam) ? (catParam as ScaleKey) : null;
   const items = sortLibrary(cat ? all.filter((i) => getScaleCategory(i.score).key === cat) : all, sort);
 
-  const [t, tc, viewer] = await Promise.all([getTranslations("profile"), getTranslations("community"), getCurrentUser()]);
+  const [t, tc, ty, viewer] = await Promise.all([getTranslations("profile"), getTranslations("community"), getTranslations("year"), getCurrentUser()]);
 
   // Compatibilidad: solo si hay sesión y es el perfil de otra persona.
   const compat =
@@ -169,6 +169,13 @@ async function Profile({ params, searchParams }: Props) {
           </div>
         )}
       </header>
+      <Link
+        href={`/u/${profile.username}/year/${new Date().getUTCFullYear()}`}
+        className="btn-pop btn-pop-ghost flex items-center gap-2 self-start rounded-xl border-2 border-line px-4 py-2 font-semibold"
+      >
+        <span aria-hidden="true">✦</span>
+        {viewer && viewer.id === profile.id ? ty("linkOwn") : ty("link")}
+      </Link>
       <Compatibility rows={compat} username={profile.username} />
       <Favorites items={favorites} />
       <Backlog username={profile.username} items={backlog} total={backlogTotal ?? backlog.length} />

@@ -84,7 +84,7 @@ export function ShareCard({ title, subtitle, imageUrl, initial, score, scoreColo
           {stats ? <div style={{ fontSize: 30, color: "#9aa3bd" }}>{stats}</div> : null}
           {score !== undefined && score !== null ? (
             <div style={{ display: "flex", alignItems: "baseline", gap: 20, marginTop: 12 }}>
-              <div style={{ fontFamily: "Display", fontSize: 170, color: scoreColor, lineHeight: 1 }}>{score}</div>
+              <div style={{ fontFamily: "Display", fontSize: 170, color: scoreColor, lineHeight: 1 }}>{String(score)}</div>
               {scoreLabel ? <div style={{ fontFamily: "Display", fontSize: 56, color: scoreColor }}>{scoreLabel}</div> : null}
             </div>
           ) : scoreLabel ? (

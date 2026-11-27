@@ -350,5 +350,21 @@
     "shared": "{count, plural, one {en # juego que jugaron los dos} other {en # juegos que jugaron los dos}}",
     "disagree": "Donde más difieren",
     "scores": "vos {mine} · {theirs}"
+  },
+  "year": {
+    "kicker": "El año de @{username}",
+    "title": "Mi {year} en Hundo",
+    "empty": "No hay juegos calificados en {year}.",
+    "games": "Juegos",
+    "hours": "Horas",
+    "average": "Nota promedio",
+    "goty": "Juego del año",
+    "byMonth": "Juegos por mes",
+    "top3": "Las 3 mejores notas",
+    "topGenre": "Género favorito:",
+    "monthLocale": "es",
+    "shareStats": "{count, plural, one {# juego} other {# juegos}} · {hours} h",
+    "link": "Su año en Hundo",
+    "linkOwn": "Tu año en Hundo"
   }
 }

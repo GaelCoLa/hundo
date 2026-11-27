@@ -350,5 +350,21 @@
     "shared": "{count, plural, one {across # game you both played} other {across # games you both played}}",
     "disagree": "Where you disagree most",
     "scores": "you {mine} · {theirs}"
+  },
+  "year": {
+    "kicker": "@{username}'s year",
+    "title": "My {year} on Hundo",
+    "empty": "No games rated in {year}.",
+    "games": "Games",
+    "hours": "Hours",
+    "average": "Average score",
+    "goty": "Game of the year",
+    "byMonth": "Games per month",
+    "top3": "Top 3 scores",
+    "topGenre": "Favorite genre:",
+    "monthLocale": "en",
+    "shareStats": "{count, plural, one {# game} other {# games}} · {hours} h",
+    "link": "Their year on Hundo",
+    "linkOwn": "Your year on Hundo"
   }
 }
