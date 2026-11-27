@@ -9,6 +9,7 @@ import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/share";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 
 // next/font descarga las fuentes al compilar y las sirve desde nuestro dominio:
@@ -59,6 +60,8 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             {children}
           </MotionProvider>
         </NextIntlClientProvider>
+        {/* Estadísticas de visitas de Vercel (sin cookies). Se activan en el panel de Vercel. */}
+        <Analytics />
       </body>
     </html>
   );

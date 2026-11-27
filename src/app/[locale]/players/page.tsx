@@ -2,6 +2,7 @@
 // "Top reviewers" (más "útil" recibidos) y "Más activos" (más calificaciones).
 // Los rankings los calcula Postgres (función top_players, ver migraciones).
 import { Suspense } from "react";
+import { ListSkeleton } from "@/components/Skeletons";
 import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { escapeLike, usernameQuery } from "@/lib/community";
@@ -18,7 +19,7 @@ export default async function PlayersPage({ searchParams }: PageProps<"/[locale]
         <h1 className="font-display text-6xl font-black uppercase leading-[0.9]">{t("title")}</h1>
         <p className="text-soft">{t("subtitle")}</p>
       </header>
-      <Suspense fallback={<div className="h-96 rounded-[20px] bg-surface" aria-busy="true" />}>
+      <Suspense fallback={<ListSkeleton rows={6} />}>
         <Players searchParams={searchParams} />
       </Suspense>
     </main>

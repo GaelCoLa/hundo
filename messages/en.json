@@ -369,5 +369,11 @@
     "shareStats": "{count, plural, one {# game} other {# games}} · {hours} h",
     "link": "Their year on Hundo",
     "linkOwn": "Your year on Hundo"
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "body": "We couldn't load this page. It may be temporary: try again in a few seconds.",
+    "retry": "Try again",
+    "home": "Go home"
   }
 }

@@ -2,6 +2,7 @@
 // Todo depende de datos de cada visita (base de datos, sesión), así que va en
 // bloques <Suspense>: cada uno aparece apenas está listo, sin frenar al resto.
 import { Suspense } from "react";
+import { GameSkeleton, ListSkeleton } from "@/components/Skeletons";
 import type { Metadata } from "next";
 import { getPublicGame } from "@/lib/explore";
 import { notFound } from "next/navigation";
@@ -35,7 +36,7 @@ export default function GamePage({ params, searchParams }: PageProps<"/[locale]/
     // relative + isolate: el fondo difuminado (z-index negativo) queda detrás del
     // contenido pero delante del fondo del sitio.
     <main className="relative isolate mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 pb-20 pt-6 sm:px-8 sm:pt-10">
-      <Suspense fallback={<div className="h-96 rounded-[28px] bg-surface" aria-busy="true" />}>
+      <Suspense fallback={<GameSkeleton />}>
         <GameView params={params} searchParams={searchParams} />
       </Suspense>
     </main>
@@ -73,7 +74,7 @@ async function GameView({ params, searchParams }: { params: Params; searchParams
         <Suspense fallback={<div className="h-96 rounded-[20px] bg-surface" aria-busy="true" />}>
           <YourRating gameId={game.id} slug={game.slug} />
         </Suspense>
-        <Suspense fallback={<div className="h-64 rounded-[20px] bg-surface" aria-busy="true" />}>
+        <Suspense fallback={<ListSkeleton rows={3} />}>
           <ReviewList gameId={game.id} slug={game.slug} sort={reviewSort} />
         </Suspense>
       </section>

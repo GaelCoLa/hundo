@@ -2,6 +2,7 @@
 // de a 20 por página (?sort=recent&page=2). Depende de la sesión (el botón
 // "Útil" muestra si ya votaste), así que el listado va dentro de <Suspense>.
 import { Suspense } from "react";
+import { ListSkeleton } from "@/components/Skeletons";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -23,7 +24,7 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/[locale]
         <h1 className="font-display text-6xl font-black uppercase leading-[0.9]">{t("title")}</h1>
         <p className="text-soft">{t("subtitle")}</p>
       </header>
-      <Suspense fallback={<div className="h-96 rounded-[20px] bg-surface" aria-busy="true" />}>
+      <Suspense fallback={<ListSkeleton rows={4} />}>
         <ReviewsFeed searchParams={searchParams} />
       </Suspense>
     </main>

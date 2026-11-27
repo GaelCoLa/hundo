@@ -1,5 +1,6 @@
 // Perfil público: /u/<usuario>
 import { Suspense } from "react";
+import { ProfileSkeleton } from "@/components/Skeletons";
 import type { Metadata } from "next";
 import { getPublicProfileCard } from "@/lib/explore";
 import { notFound } from "next/navigation";
@@ -42,7 +43,7 @@ type RatingWithGame = {
 export default function ProfilePage(props: Props) {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pb-20 pt-6 sm:px-8 sm:pt-10">
-      <Suspense fallback={<div className="h-72 rounded-[28px] bg-surface" aria-busy="true" />}>
+      <Suspense fallback={<ProfileSkeleton />}>
         <Profile {...props} />
       </Suspense>
     </main>

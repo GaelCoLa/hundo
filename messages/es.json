@@ -369,5 +369,11 @@
     "shareStats": "{count, plural, one {# juego} other {# juegos}} · {hours} h",
     "link": "Su año en Hundo",
     "linkOwn": "Tu año en Hundo"
+  },
+  "errorPage": {
+    "title": "Algo salió mal",
+    "body": "No pudimos cargar esta página. Puede ser algo momentáneo: probá de nuevo en unos segundos.",
+    "retry": "Reintentar",
+    "home": "Ir al inicio"
   }
 }
