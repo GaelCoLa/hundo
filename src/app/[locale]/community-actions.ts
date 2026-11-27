@@ -81,5 +81,6 @@ export async function markAllRead(): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.from("notifications").update({ read_at: new Date().toISOString() }).eq("user_id", user.id).is("read_at", null);
   if (error) console.error("markAllRead failed", error.code, error.message);
-  refresh();
+  // Sin refresh(): si se redibujara la página, las nuevas dejarían de verse
+  // resaltadas antes de que la persona las lea. La campana se actualiza al navegar.
 }

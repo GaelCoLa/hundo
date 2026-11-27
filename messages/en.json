@@ -339,7 +339,8 @@
     "title": "Want to play",
     "seeAll": "See all",
     "empty": "No games on the list yet.",
-    "pageTitle": "Want to play"
+    "pageTitle": "Want to play",
+    "failed": "Couldn't save that. Try again."
   },
   "notifications": {
     "title": "Notifications",

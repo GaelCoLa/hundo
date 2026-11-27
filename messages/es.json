@@ -339,7 +339,8 @@
     "title": "Quiero jugar",
     "seeAll": "Ver todos",
     "empty": "Todavía no anotó juegos para jugar.",
-    "pageTitle": "Quiero jugar"
+    "pageTitle": "Quiero jugar",
+    "failed": "No se pudo guardar. Probá de nuevo."
   },
   "notifications": {
     "title": "Notificaciones",

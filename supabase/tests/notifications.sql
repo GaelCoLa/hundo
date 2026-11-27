@@ -19,6 +19,11 @@ set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a5","role":"authenticated"}', true);
 
 insert into public.review_likes (user_id, rating_id) values ('00000000-0000-0000-0000-0000000000a5', current_setting('test.review')::uuid);
+-- Marcar y desmarcar "útil" varias veces tampoco llena la campana.
+delete from public.review_likes where user_id = '00000000-0000-0000-0000-0000000000a5';
+insert into public.review_likes (user_id, rating_id) values ('00000000-0000-0000-0000-0000000000a5', current_setting('test.review')::uuid);
+delete from public.review_likes where user_id = '00000000-0000-0000-0000-0000000000a5';
+insert into public.review_likes (user_id, rating_id) values ('00000000-0000-0000-0000-0000000000a5', current_setting('test.review')::uuid);
 -- Seguir, dejar de seguir y volver a seguir: una sola notificación de "seguidor".
 insert into public.follows (follower_id, followee_id) values ('00000000-0000-0000-0000-0000000000a5', '00000000-0000-0000-0000-0000000000b5');
 delete from public.follows where follower_id = '00000000-0000-0000-0000-0000000000a5';

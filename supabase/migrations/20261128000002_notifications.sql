@@ -26,7 +26,9 @@ revoke all on public.notifications from anon, authenticated;
 grant select on public.notifications to authenticated;
 grant update (read_at) on public.notifications to authenticated;
 
--- "Útil" recibido → aviso al autor de la reseña (nunca a uno mismo).
+-- "Útil" recibido → aviso al autor de la reseña (nunca a uno mismo), como
+-- mucho uno por persona y reseña cada 24 h (marcar y desmarcar diez veces no
+-- llena la campana).
 create function public.notify_helpful()
 returns trigger
 language plpgsql
@@ -37,7 +39,12 @@ begin
   insert into public.notifications (user_id, kind, actor_id, rating_id)
   select r.user_id, 'helpful', new.user_id, r.id
   from public.ratings r
-  where r.id = new.rating_id and r.user_id <> new.user_id;
+  where r.id = new.rating_id and r.user_id <> new.user_id
+    and not exists (
+      select 1 from public.notifications n
+      where n.kind = 'helpful' and n.actor_id = new.user_id and n.rating_id = new.rating_id
+        and n.created_at > now() - interval '24 hours'
+    );
   return null;
 end;
 $$;

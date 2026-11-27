@@ -11,6 +11,8 @@ export async function Compatibility({ rows, username }: { rows: CompatRow[]; use
   const t = await getTranslations("compat");
   const { percent, shared } = rows[0]!;
   const color = getScaleCategory(Math.max(1, percent)).color;
+  // Con notas idénticas no hay desacuerdos que mostrar.
+  const disagreements = rows.filter((r) => r.diff > 0);
   return (
     <section aria-labelledby="compat" className="flex flex-col gap-5 rounded-[28px] bg-surface p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-7">
       <div className="flex flex-col">
@@ -22,10 +24,11 @@ export async function Compatibility({ rows, username }: { rows: CompatRow[]; use
         </span>
         <span className="text-sm text-soft">{t("shared", { count: shared })}</span>
       </div>
+      {disagreements.length > 0 ? (
       <div className="flex grow flex-col gap-2">
         <h3 className="text-sm font-semibold text-muted">{t("disagree")}</h3>
         <ul className="flex flex-col gap-1.5">
-          {rows.map((r) => (
+          {disagreements.map((r) => (
             <li key={r.game_slug} className="flex items-center justify-between gap-3 text-sm">
               <Link href={`/games/${r.game_slug}`} className="truncate font-semibold hover:underline">
                 {r.game_name}
@@ -37,6 +40,7 @@ export async function Compatibility({ rows, username }: { rows: CompatRow[]; use
           ))}
         </ul>
       </div>
+      ) : null}
     </section>
   );
 }
