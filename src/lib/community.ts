@@ -51,6 +51,14 @@ export function usernameQuery(q: string): string | null {
   return /^[a-z0-9_]+$/.test(lower) ? lower : null;
 }
 
+/** Década de la URL (?decade=1990): de 1970 a la década actual; si no, null (todas). */
+export function parseDecade(v: unknown, now: Date): number | null {
+  if (typeof v !== "string" || !/^\d{4}$/.test(v)) return null;
+  const decade = Number(v);
+  const current = Math.floor(now.getUTCFullYear() / 10) * 10;
+  return decade % 10 === 0 && decade >= 1970 && decade <= current ? decade : null;
+}
+
 /** Género de la URL (?genre=) solo si existe en el ranking; si no, null (todos). */
 export function pickGenre(v: unknown, available: readonly string[]): string | null {
   return typeof v === "string" && available.includes(v) ? v : null;

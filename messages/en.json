@@ -272,7 +272,10 @@
     "mostReviewed": "Most reviewed",
     "emptyMostReviewed": "No reviews yet.",
     "votes": "{count, plural, one {# valid vote} other {# valid votes}}",
-    "reviewsCount": "{count, plural, one {# review} other {# reviews}}"
+    "reviewsCount": "{count, plural, one {# review} other {# reviews}}",
+    "byDecade": "Filter by decade",
+    "allDecades": "All decades",
+    "decade": "{decade}s"
   },
   "report": {
     "open": "Report",

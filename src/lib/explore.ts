@@ -9,12 +9,13 @@ import { GAME_COLUMNS, gameRowFromDb, type GameRecord, type GameRow } from "@/li
 
 const LIMIT = 20;
 
-/** Mejor puntuados (solo juegos con nota: 5 o más votos válidos), opcionalmente de un género. */
-export async function getTopRated(genre: string | null): Promise<GameRow[]> {
+/** Mejor puntuados (solo juegos con nota: 5 o más votos válidos), opcionalmente de un género y/o una década. */
+export async function getTopRated(genre: string | null, decade: number | null = null): Promise<GameRow[]> {
   "use cache";
   cacheLife("minutes");
   let q = createPublicClient().from("games").select(GAME_COLUMNS).gte("valid_ratings_count", 5).not("community_score", "is", null);
   if (genre) q = q.contains("genres", [genre]);
+  if (decade !== null) q = q.gte("release_year", decade).lte("release_year", decade + 9);
   const { data, error } = await q
     .order("community_score", { ascending: false })
     .order("valid_ratings_count", { ascending: false })

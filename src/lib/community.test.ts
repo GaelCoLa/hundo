@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { escapeLike, isTopReviewer, pickGenre, usernameQuery, parseBefore, parsePage, parseReviewSort, TOP_REVIEWER_MIN } from "@/lib/community";
+import { escapeLike, isTopReviewer, parseDecade, pickGenre, usernameQuery, parseBefore, parsePage, parseReviewSort, TOP_REVIEWER_MIN } from "@/lib/community";
 
 describe("isTopReviewer", () => {
   test("hacen falta 50 'útil' recibidos (spec §5.3)", () => {
@@ -75,5 +75,22 @@ describe("usernameQuery", () => {
     expect(usernameQuery("50%")).toBeNull();
     expect(usernameQuery("a b")).toBeNull();
     expect(usernameQuery("")).toBeNull();
+  });
+});
+
+describe("parseDecade", () => {
+  const now = new Date("2026-11-27T12:00:00Z");
+  test("décadas desde 1970 hasta la actual", () => {
+    expect(parseDecade("1990", now)).toBe(1990);
+    expect(parseDecade("2020", now)).toBe(2020);
+    expect(parseDecade("1970", now)).toBe(1970);
+  });
+  test("cualquier otra cosa es null (sin filtro)", () => {
+    expect(parseDecade("1995", now)).toBeNull();
+    expect(parseDecade("1960", now)).toBeNull();
+    expect(parseDecade("2090", now)).toBeNull();
+    expect(parseDecade("x", now)).toBeNull();
+    expect(parseDecade(undefined, now)).toBeNull();
+    expect(parseDecade(["1990"], now)).toBeNull();
   });
 });

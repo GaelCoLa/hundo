@@ -272,7 +272,10 @@
     "mostReviewed": "Más reseñados",
     "emptyMostReviewed": "Todavía no hay reseñas.",
     "votes": "{count, plural, one {# voto válido} other {# votos válidos}}",
-    "reviewsCount": "{count, plural, one {# reseña} other {# reseñas}}"
+    "reviewsCount": "{count, plural, one {# reseña} other {# reseñas}}",
+    "byDecade": "Filtrar por década",
+    "allDecades": "Todas las décadas",
+    "decade": "Años {decade}"
   },
   "report": {
     "open": "Reportar",

@@ -2,6 +2,7 @@
 // (mejor puntuados, por género con ?genre=, y más reseñados).
 // El título se pre-genera; lo que depende de la URL va dentro de <Suspense>.
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { searchGames } from "@/lib/igdb/client";
 import { GameCard } from "@/components/games/GameCard";
@@ -10,7 +11,7 @@ import { StaggerItem, StaggerList } from "@/components/motion/Stagger";
 import { RankedGameRow } from "@/components/games/RankedGameRow";
 import { Link } from "@/i18n/navigation";
 import { getGenres, getMostReviewed, getTopRated } from "@/lib/explore";
-import { pickGenre } from "@/lib/community";
+import { parseDecade, pickGenre } from "@/lib/community";
 import { LinkPending } from "@/components/LinkPending";
 
 export default async function GamesPage({ searchParams }: PageProps<"/[locale]/games">) {
@@ -32,7 +33,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/[locale]/ga
   const q = (Array.isArray(raw) ? raw[0] : raw ?? "").trim();
 
   const body = await (async () => {
-    if (q === "") return <Explore genreParam={params.genre} />;
+    if (q === "") return <Explore genreParam={params.genre} decadeParam={params.decade} />;
     if (q.length < 2) return <p className="text-soft">{t("tooShort")}</p>;
     const games = await searchGames(q);
     if (games.length === 0) return <p className="text-soft">{t("noResults", { q })}</p>;
@@ -72,10 +73,21 @@ function ResultsSkeleton() {
 }
 
 /** Explorar: rankings de la comunidad cuando no hay búsqueda. */
-async function Explore({ genreParam }: { genreParam: unknown }) {
+async function Explore({ genreParam, decadeParam }: { genreParam: unknown; decadeParam: unknown }) {
   const [t, genres] = await Promise.all([getTranslations("explore"), getGenres()]);
   const genre = pickGenre(genreParam, genres.map((g) => g.genre));
-  const [topRated, mostReviewed] = await Promise.all([getTopRated(genre), getMostReviewed()]);
+  // La década actual depende de la fecha de cada visita.
+  await connection();
+  const now = new Date();
+  const decade = parseDecade(decadeParam, now);
+  const [topRated, mostReviewed] = await Promise.all([getTopRated(genre, decade), getMostReviewed()]);
+  // Décadas desde 1970 hasta la actual, para los botones de filtro.
+  const decades = Array.from({ length: Math.floor(now.getUTCFullYear() / 10) - 196 }, (_, i) => 1970 + i * 10);
+  // Link que conserva el otro filtro (género y década se combinan).
+  const exploreHref = (g: string | null, d: number | null) => {
+    const qs = new URLSearchParams({ ...(g ? { genre: g } : {}), ...(d !== null ? { decade: String(d) } : {}) }).toString();
+    return qs ? `/games?${qs}` : "/games";
+  };
   const chip = (active: boolean) =>
     `relative rounded-full px-3 py-1.5 text-sm font-semibold ${active ? "bg-ink text-bg" : "bg-surface text-soft hover:text-ink"}`;
 
@@ -87,13 +99,13 @@ async function Explore({ genreParam }: { genreParam: unknown }) {
         </h2>
         {genres.length > 0 ? (
           <nav aria-label={t("byGenre")} className="flex flex-wrap gap-2">
-            <Link href="/games" scroll={false} aria-current={genre === null ? "true" : undefined} className={chip(genre === null)}>
+            <Link href={exploreHref(null, decade)} scroll={false} aria-current={genre === null ? "true" : undefined} className={chip(genre === null)}>
               {t("allGenres")}
             <LinkPending /></Link>
             {genres.map((g) => (
               <Link
                 key={g.genre}
-                href={`/games?${new URLSearchParams({ genre: g.genre })}`}
+                href={exploreHref(g.genre, decade)}
                 scroll={false}
                 aria-current={genre === g.genre ? "true" : undefined}
                 className={chip(genre === g.genre)}
@@ -103,6 +115,18 @@ async function Explore({ genreParam }: { genreParam: unknown }) {
             ))}
           </nav>
         ) : null}
+        <nav aria-label={t("byDecade")} className="flex flex-wrap gap-2">
+          <Link href={exploreHref(genre, null)} scroll={false} aria-current={decade === null ? "true" : undefined} className={chip(decade === null)}>
+            {t("allDecades")}
+            <LinkPending />
+          </Link>
+          {decades.map((d) => (
+            <Link key={d} href={exploreHref(genre, d)} scroll={false} aria-current={decade === d ? "true" : undefined} className={chip(decade === d)}>
+              {t("decade", { decade: String(d).slice(2) })}
+              <LinkPending />
+            </Link>
+          ))}
+        </nav>
         {topRated.length === 0 ? (
           <p className="text-soft">
             {t("emptyTopRated")}{" "}
@@ -111,7 +135,7 @@ async function Explore({ genreParam }: { genreParam: unknown }) {
             </Link>
           </p>
         ) : (
-          <StaggerList key={genre ?? "all"} className="flex flex-col gap-2">
+          <StaggerList key={`${genre ?? "all"}-${decade ?? "all"}`} className="flex flex-col gap-2">
             {topRated.map((g, i) => (
               <StaggerItem key={g.id}>
                 <RankedGameRow game={g} position={i + 1} />
