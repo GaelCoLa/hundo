@@ -2,6 +2,8 @@
 // Todo depende de datos de cada visita (base de datos, sesión), así que va en
 // bloques <Suspense>: cada uno aparece apenas está listo, sin frenar al resto.
 import { Suspense } from "react";
+import type { Metadata } from "next";
+import { getPublicGame } from "@/lib/explore";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -17,6 +19,14 @@ import { ReviewList } from "@/components/rating/ReviewList";
 import { parseReviewSort } from "@/lib/community";
 
 type Params = PageProps<"/[locale]/games/[slug]">["params"];
+
+// Título de la pestaña y de la tarjeta al compartir: el nombre del juego.
+export async function generateMetadata({ params }: PageProps<"/[locale]/games/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const game = await getPublicGame(slug);
+  if (!game) return {};
+  return { title: game.name, description: game.summary?.slice(0, 160) ?? undefined };
+}
 type SearchParams = PageProps<"/[locale]/games/[slug]">["searchParams"];
 
 export default function GamePage({ params, searchParams }: PageProps<"/[locale]/games/[slug]">) {

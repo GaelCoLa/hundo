@@ -320,5 +320,11 @@
     "followingTab": "Siguiendo",
     "noFollowers": "Todavía nadie sigue a @{username}.",
     "noFollowing": "@{username} todavía no sigue a nadie."
+  },
+  "share": {
+    "notFound": "Calificá tus juegos del 1 al 100",
+    "noScore": "Sin nota todavía",
+    "ratings": "{count, plural, =0 {Todavía sin calificaciones} one {# calificación} other {# calificaciones}}",
+    "profileStats": "{count, plural, one {# juego calificado} other {# juegos calificados}} · {hours} h jugadas"
   }
 }

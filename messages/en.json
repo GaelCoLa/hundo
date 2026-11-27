@@ -320,5 +320,11 @@
     "followingTab": "Following",
     "noFollowers": "No one follows @{username} yet.",
     "noFollowing": "@{username} isn't following anyone yet."
+  },
+  "share": {
+    "notFound": "Rate your games from 1 to 100",
+    "noScore": "No score yet",
+    "ratings": "{count, plural, =0 {No ratings yet} one {# rating} other {# ratings}}",
+    "profileStats": "{count, plural, one {# game rated} other {# games rated}} · {hours} h played"
   }
 }

@@ -1,5 +1,7 @@
 // Perfil público: /u/<usuario>
 import { Suspense } from "react";
+import type { Metadata } from "next";
+import { getPublicProfileCard } from "@/lib/explore";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
@@ -16,6 +18,14 @@ import { StatsPanel } from "@/components/profile/StatsPanel";
 import { Library, type LibraryEntry } from "@/components/profile/Library";
 
 type Props = PageProps<"/[locale]/u/[username]">;
+
+// Título de la pestaña y de la tarjeta al compartir: "@usuario".
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { username } = await params;
+  const profile = await getPublicProfileCard(username);
+  if (!profile) return {};
+  return { title: `@${profile.username}`, description: profile.displayName ?? undefined };
+}
 
 const SORTS: LibrarySort[] = ["recent", "score", "hours", "finished"];
 

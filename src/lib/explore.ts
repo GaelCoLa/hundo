@@ -67,3 +67,30 @@ export async function getFeatured(): Promise<GameRow[]> {
   if (error) console.error("getFeatured failed", error.code, error.message);
   return ((data ?? []) as GameRecord[]).map(gameRowFromDb);
 }
+
+/** Un juego ya guardado en Hundo, por slug (para títulos e imágenes al compartir; no llama a IGDB). */
+export async function getPublicGame(slug: string): Promise<GameRow | null> {
+  "use cache";
+  cacheLife("hours");
+  const { data, error } = await createPublicClient().from("games").select(GAME_COLUMNS).eq("slug", slug).maybeSingle<GameRecord>();
+  if (error) console.error("getPublicGame failed", error.code, error.message);
+  return data ? gameRowFromDb(data) : null;
+}
+
+/** Datos públicos de un perfil para su tarjeta para compartir: juegos calificados y horas. */
+export async function getPublicProfileCard(
+  username: string,
+): Promise<{ id: string; username: string; displayName: string | null; avatarUrl: string | null; count: number; hours: number } | null> {
+  "use cache";
+  cacheLife("hours");
+  const supabase = createPublicClient();
+  const { data: p } = await supabase
+    .from("profiles")
+    .select("id, username, display_name, avatar_url")
+    .eq("username", username.toLowerCase())
+    .maybeSingle();
+  if (!p) return null;
+  const { data: rows } = await supabase.from("ratings").select("hours_played").eq("user_id", p.id);
+  const hours = (rows ?? []).reduce((sum, r) => sum + (r.hours_played === null ? 0 : Number(r.hours_played)), 0);
+  return { id: p.id, username: p.username, displayName: p.display_name, avatarUrl: p.avatar_url, count: rows?.length ?? 0, hours: Math.round(hours) };
+}

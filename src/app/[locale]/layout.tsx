@@ -6,6 +6,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { locale } from "next/root-params";
 import { routing } from "@/i18n/routing";
+import { siteUrl } from "@/lib/share";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import "../globals.css";
@@ -33,7 +34,15 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
-  return { title: t("title"), description: t("description") };
+  return {
+    // metadataBase: base para las URLs absolutas de las imágenes al compartir.
+    metadataBase: new URL(siteUrl()),
+    // "Hades — Hundo": cada página puede poner su título y se completa solo.
+    title: { default: t("title"), template: "%s — Hundo" },
+    description: t("description"),
+    openGraph: { siteName: "Hundo", type: "website" },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
