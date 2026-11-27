@@ -36,7 +36,7 @@ do $$ begin
   assert (pg_temp.g()).valid_ratings_count = 4, 'deben contar 4 votos validos';
 end $$;
 
--- 5.º voto válido: aparece la nota. n=5, recorte 0 → media de 90,92,94,96,98 = 94.
+-- 5.º voto válido: aparece la nota. n=5, recorte mínimo 1 por punta → media de 92,94,96 = 94.
 insert into public.ratings (user_id, game_id, score) values (pg_temp.u(5), 999000001, 98);
 do $$ begin
   assert (pg_temp.g()).community_score = 94, 'con 5 votos la nota debe ser 94';
@@ -85,6 +85,19 @@ end $$;
 delete from public.ratings where user_id in (pg_temp.u(5), pg_temp.u(6), pg_temp.u(7), pg_temp.u(8), pg_temp.u(9), pg_temp.u(10));
 do $$ begin
   assert (pg_temp.g()).community_score is null, 'al bajar de 5 votos validos la nota desaparece';
+end $$;
+
+-- Pocos votos (5 a 9): siempre se descarta al menos 1 de cada punta, así un
+-- solo voto extremo no hunde (ni infla) un juego. Caso real de Cuphead:
+-- 92, 92, 91, 90 y un 1 → se descartan el 1 y un 92 → media de 92, 91, 90 = 91.
+insert into public.games (id, slug, name, igdb_synced_at) values (999000009, 'test-game-few', 'Few Votes', now());
+insert into public.ratings (user_id, game_id, score) values
+  (pg_temp.u(1), 999000009, 92), (pg_temp.u(2), 999000009, 92),
+  (pg_temp.u(3), 999000009, 91), (pg_temp.u(4), 999000009, 90),
+  (pg_temp.u(5), 999000009, 1);
+do $$ begin
+  assert (select community_score from public.games where id = 999000009) = 91,
+    'con 5 votos, el 1 suelto no debe hundir la nota (recorte minimo de 1 por punta)';
 end $$;
 
 select 'score tests passed' as result;

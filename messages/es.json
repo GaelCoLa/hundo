@@ -52,7 +52,7 @@
     "rule1Title": "Solo cuentan cuentas reales",
     "rule1Body": "Una calificación cuenta para la nota de la comunidad cuando su autor verificó su email y su cuenta tiene al menos 3 días. Todas las calificaciones se siguen viendo en el perfil de quien las hizo.",
     "rule2Title": "Se recortan los extremos",
-    "rule2Body": "Ordenamos las calificaciones que cuentan, descartamos el 10% más alto y el 10% más bajo, y promediamos el resto. Una ola de 1 o de 100 de gente que quiere subir o hundir un juego casi no lo mueve.",
+    "rule2Body": "Ordenamos las calificaciones que cuentan, descartamos el 10% más alto y el 10% más bajo (y siempre al menos la nota más alta y la más baja), y promediamos el resto. Así, ni una ola de 1 o de 100 ni un solo voto extremo en un juego con pocas calificaciones lo mueven demasiado.",
     "rule3Title": "Sin votos suficientes, no hay nota",
     "rule3Body": "Un juego necesita al menos 5 calificaciones que cuenten para mostrar nota de la comunidad o aparecer en los rankings.",
     "scaleTitle": "La escala"

@@ -70,7 +70,7 @@ La nota sobre 10 se muestra derivada (`score / 10`, un decimal).
 ### 5.2 Nota de comunidad anti review-bombing ("opción B")
 
 1. **Voto válido**: cuenta para la nota del juego solo si el autor tiene **email verificado**, la cuenta tiene **al menos 3 días** de antigüedad y no está suspendida. Todas las notas se ven igual en el perfil del usuario; la validez solo afecta la nota del juego.
-2. **Media recortada**: con `n` votos válidos ordenados, se descartan `floor(n × 0.10)` notas de cada extremo y se promedia el resto; se redondea a entero.
+2. **Media recortada**: con `n` votos válidos ordenados, se descartan `max(1, floor(n × 0.10))` notas de cada extremo (como mínimo 1, decisión de Gael del 28/11/2026, para que con pocos votos un solo voto extremo no mueva la nota) y se promedia el resto; se redondea a entero.
 3. **Mínimo**: con menos de **5 votos válidos** no se muestra nota ("Not enough ratings yet") y el juego no entra en rankings.
 4. Página pública **"How scores work"** que explica las tres reglas.
 5. *(Decisión del constructor)* La distribución "How players rated it", las horas promedio y el puesto en el género usan **solo votos válidos**, igual que la nota, para que todos los números públicos del juego sean coherentes y resistentes a trolls. Los contadores de calificaciones y reseñas cuentan todo lo que no está oculto.

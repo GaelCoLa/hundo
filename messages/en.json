@@ -52,7 +52,7 @@
     "rule1Title": "Only real accounts count",
     "rule1Body": "A rating counts toward a game's community score when its author has a verified email and an account at least 3 days old. Every rating still shows on its author's profile.",
     "rule2Title": "Extremes are trimmed",
-    "rule2Body": "We sort the counted ratings, drop the highest 10% and the lowest 10%, and average the rest. A wave of 1s or 100s from people trying to push a game up or down barely moves it.",
+    "rule2Body": "We sort the counted ratings, drop the highest 10% and the lowest 10% (and always at least the single highest and lowest score), and average the rest. That way neither a wave of 1s or 100s nor one extreme vote on a game with few ratings moves it much.",
     "rule3Title": "No score without enough votes",
     "rule3Body": "A game needs at least 5 counted ratings before it shows a community score or appears in rankings.",
     "scaleTitle": "The scale"
