@@ -43,3 +43,7 @@ next-env.d.ts
 # superpowers workspace
 /.superpowers/
 !.env.example
+
+# Playwright
+/test-results/
+/playwright-report/

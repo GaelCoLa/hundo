@@ -20,8 +20,13 @@ Every game you beat deserves a score. Hundo is a community site where players ra
 npm install
 cp .env.example .env.local   # y completar los valores
 npm run dev                  # abre http://localhost:3000
-npm test                     # corre las pruebas
+npm test                     # pruebas unitarias (Vitest)
+npm run test:e2e             # pruebas de punta a punta (Playwright, abre Chromium)
 ```
+
+### Pruebas de punta a punta (Playwright)
+
+Recorren la página como una persona: buscar, abrir una ficha, cambiar de idioma, filtrar un perfil. Usan `npm run dev` y la base de desarrollo con el seed `supabase/dev-seed-community.sql`. La primera vez hay que bajar el navegador: `npx playwright install chromium`.
 
 ## Base de datos
 
