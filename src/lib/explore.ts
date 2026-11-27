@@ -98,7 +98,7 @@ export async function getPublicProfileCard(
 /** Calificaciones públicas de un jugador con los datos que usa "Mi año en Hundo". */
 export async function getPublicYearItems(username: string): Promise<{ id: string; username: string; items: import("@/lib/year-stats").YearItem[] } | null> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("minutes");
   const supabase = createPublicClient();
   const { data: p } = await supabase.from("profiles").select("id, username").eq("username", username.toLowerCase()).maybeSingle();
   if (!p) return null;
