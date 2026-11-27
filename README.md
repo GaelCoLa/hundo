@@ -48,6 +48,9 @@ npx supabase db query --remote --yes --file supabase/tests/community_rls.sql    
 npx supabase db query --remote --yes --file supabase/tests/community_queries.sql  # rankings, destacados, jugadores
 npx supabase db query --remote --yes --file supabase/tests/profile_edit.sql       # favoritos y carpeta de avatares
 npx supabase db query --remote --yes --file supabase/tests/moderation.sql         # reportes y moderación (solo admin)
+npx supabase db query --remote --yes --file supabase/tests/backlog.sql            # lista "Quiero jugar"
+npx supabase db query --remote --yes --file supabase/tests/notifications.sql      # notificaciones
+npx supabase db query --remote --yes --file supabase/tests/compatibility.sql      # compatibilidad entre jugadores
 ```
 
 ### Administradores
@@ -78,6 +81,8 @@ Cada una termina mostrando `... tests passed`; si algo falla, Postgres corta con
 - Las variables secretas nunca llevan `NEXT_PUBLIC_`: ese prefijo las manda al navegador.
 - **Región del servidor:** `vercel.json` → `"regions": ["gru1"]` (São Paulo), la misma zona que la base de Supabase (`sa-east-1`). Cada página hace varias consultas a la base; con el servidor en otro continente, cada una tardaría ~0,12 s más.
 - **Mantener despierta la base:** en el plan gratis, Supabase pausa un proyecto tras 7 días sin actividad. `vercel.json` programa una visita diaria (12:00 UTC) a `/api/health`, que hace una consulta mínima (`ping`) y responde `{"ok":true}`. Se ve en Vercel → Settings → Cron Jobs.
+- **Estadísticas de visitas:** `@vercel/analytics` está en el layout; se activan en Vercel → proyecto → Analytics → Enable (gratis en Hobby).
+- **Base de desarrollo pausada:** si `hundo-dev` pasa 7 días sin uso, Supabase la pausa. Se reactiva desde el dashboard (proyecto hundo-dev → "Restore project"). Producción no se pausa (cron diario).
 - **Recalcular notas:** `pg_cron` (dentro de Supabase) corre `refresh_all_game_stats()` todos los días a las 03:15 UTC, para que las cuentas que cumplen 3 días empiecen a contar. Se ve con `select * from cron.job`.
 - En Supabase hundo-prod → Authentication → URL Configuration: *Site URL* = la URL de Vercel y en *Redirect URLs* `<url de Vercel>/**`.
 - Emails de confirmación: SMTP propio (Brevo) en Authentication → Emails → SMTP Settings. El SMTP incluido en Supabase solo envía a miembros del equipo.
