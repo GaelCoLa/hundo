@@ -344,5 +344,11 @@
     "follow": "@{user} empezó a seguirte",
     "hidden": "Un moderador ocultó tu reseña de {game}",
     "unread": "Sin leer"
+  },
+  "compat": {
+    "title": "Compatibilidad con @{username}",
+    "shared": "{count, plural, one {en # juego que jugaron los dos} other {en # juegos que jugaron los dos}}",
+    "disagree": "Donde más difieren",
+    "scores": "vos {mine} · {theirs}"
   }
 }

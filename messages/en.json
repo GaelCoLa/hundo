@@ -344,5 +344,11 @@
     "follow": "@{user} started following you",
     "hidden": "A moderator hid your review of {game}",
     "unread": "Unread"
+  },
+  "compat": {
+    "title": "Compatibility with @{username}",
+    "shared": "{count, plural, one {across # game you both played} other {across # games you both played}}",
+    "disagree": "Where you disagree most",
+    "scores": "you {mine} · {theirs}"
   }
 }

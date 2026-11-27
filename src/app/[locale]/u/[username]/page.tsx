@@ -13,6 +13,7 @@ import { FollowButton } from "@/components/community/FollowButton";
 import { Avatar } from "@/components/Avatar";
 import { Favorites, type FavoriteEntry } from "@/components/profile/Favorites";
 import { Backlog, type BacklogEntry } from "@/components/profile/Backlog";
+import { Compatibility, type CompatRow } from "@/components/profile/Compatibility";
 import { computeProfileStats, sortLibrary, type LibrarySort } from "@/lib/profile-stats";
 import { SCALE, getScaleCategory, type ScaleKey } from "@/lib/scale";
 import { StatsPanel } from "@/components/profile/StatsPanel";
@@ -110,6 +111,12 @@ async function Profile({ params, searchParams }: Props) {
 
   const [t, tc, viewer] = await Promise.all([getTranslations("profile"), getTranslations("community"), getCurrentUser()]);
 
+  // Compatibilidad: solo si hay sesión y es el perfil de otra persona.
+  const compat =
+    viewer && viewer.id !== profile.id
+      ? ((await supabase.rpc("compatibility", { p_other: profile.id })).data as CompatRow[] | null) ?? []
+      : [];
+
   // Seguidores y seguidos: "head: true" pide solo la cantidad, sin las filas.
   const [followers, followingCount, viewerFollows] = await Promise.all([
     supabase.from("follows").select("*", { count: "exact", head: true }).eq("followee_id", profile.id),
@@ -162,6 +169,7 @@ async function Profile({ params, searchParams }: Props) {
           </div>
         )}
       </header>
+      <Compatibility rows={compat} username={profile.username} />
       <Favorites items={favorites} />
       <Backlog username={profile.username} items={backlog} total={backlogTotal ?? backlog.length} />
       <StatsPanel stats={computeProfileStats(all)} />
