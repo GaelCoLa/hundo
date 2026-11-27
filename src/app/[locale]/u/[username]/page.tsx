@@ -12,6 +12,7 @@ import { TopReviewerBadge } from "@/components/community/TopReviewerBadge";
 import { FollowButton } from "@/components/community/FollowButton";
 import { Avatar } from "@/components/Avatar";
 import { Favorites, type FavoriteEntry } from "@/components/profile/Favorites";
+import { Backlog, type BacklogEntry } from "@/components/profile/Backlog";
 import { computeProfileStats, sortLibrary, type LibrarySort } from "@/lib/profile-stats";
 import { SCALE, getScaleCategory, type ScaleKey } from "@/lib/scale";
 import { StatsPanel } from "@/components/profile/StatsPanel";
@@ -89,6 +90,18 @@ async function Profile({ params, searchParams }: Props) {
     .filter((f) => f.games)
     .map((f) => ({ position: f.position, slug: f.games!.slug, name: f.games!.name, coverImageId: f.games!.cover_image_id, score: scoreBySlug.get(f.games!.slug) ?? null }));
 
+  // "Quiero jugar": los 12 más recientes y el total.
+  const { data: backlogRows, count: backlogTotal } = await supabase
+    .from("backlog")
+    .select("games(slug, name, cover_image_id)", { count: "exact" })
+    .eq("user_id", profile.id)
+    .order("created_at", { ascending: false })
+    .limit(12)
+    .returns<{ games: { slug: string; name: string; cover_image_id: string | null } | null }[]>();
+  const backlog: BacklogEntry[] = (backlogRows ?? [])
+    .filter((b) => b.games)
+    .map((b) => ({ slug: b.games!.slug, name: b.games!.name, coverImageId: b.games!.cover_image_id }));
+
   const sortParam = typeof query.sort === "string" ? query.sort : "";
   const sort: LibrarySort = (SORTS as string[]).includes(sortParam) ? (sortParam as LibrarySort) : "recent";
   const catParam = typeof query.cat === "string" ? query.cat : "";
@@ -150,6 +163,7 @@ async function Profile({ params, searchParams }: Props) {
         )}
       </header>
       <Favorites items={favorites} />
+      <Backlog username={profile.username} items={backlog} total={backlogTotal ?? backlog.length} />
       <StatsPanel stats={computeProfileStats(all)} />
       <Library username={profile.username} items={items} sort={sort} cat={cat} />
     </>

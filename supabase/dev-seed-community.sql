@@ -37,4 +37,8 @@ insert into public.follows (follower_id, followee_id) values
 -- ana tiene Hades en su Top 5.
 insert into public.favorites (user_id, position, game_id) values ('00000000-0000-0000-0000-00000000de01', 1, 113112);
 
+-- ana quiere jugar Hollow Knight (si ese juego ya está guardado en dev: se guarda al abrir su ficha).
+insert into public.backlog (user_id, game_id)
+select '00000000-0000-0000-0000-00000000de01', id from public.games where slug = 'hollow-knight';
+
 select 'dev community seed done' as result;

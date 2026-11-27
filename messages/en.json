@@ -326,5 +326,13 @@
     "noScore": "No score yet",
     "ratings": "{count, plural, =0 {No ratings yet} one {# rating} other {# ratings}}",
     "profileStats": "{count, plural, one {# game rated} other {# games rated}} · {hours} h played"
+  },
+  "backlog": {
+    "add": "Want to play",
+    "inList": "On my list",
+    "title": "Want to play",
+    "seeAll": "See all",
+    "empty": "No games on the list yet.",
+    "pageTitle": "Want to play"
   }
 }

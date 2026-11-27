@@ -57,3 +57,19 @@ export async function reportReview(ratingId: string, _prev: ReportState, formDat
   }
   return { sent: true };
 }
+
+/** Agregar o sacar un juego de la lista "Quiero jugar". */
+export async function toggleBacklog(gameId: number, add: boolean): Promise<{ ok: boolean }> {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false };
+  const supabase = await createClient();
+  const { error } = add
+    ? await supabase.from("backlog").insert({ user_id: user.id, game_id: gameId })
+    : await supabase.from("backlog").delete().eq("user_id", user.id).eq("game_id", gameId);
+  if (error && error.code !== "23505") {
+    console.error("toggleBacklog failed", error.code, error.message);
+    return { ok: false };
+  }
+  refresh();
+  return { ok: true };
+}

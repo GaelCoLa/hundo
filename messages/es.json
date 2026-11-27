@@ -326,5 +326,13 @@
     "noScore": "Sin nota todavía",
     "ratings": "{count, plural, =0 {Todavía sin calificaciones} one {# calificación} other {# calificaciones}}",
     "profileStats": "{count, plural, one {# juego calificado} other {# juegos calificados}} · {hours} h jugadas"
+  },
+  "backlog": {
+    "add": "Quiero jugar",
+    "inList": "En mi lista",
+    "title": "Quiero jugar",
+    "seeAll": "Ver todos",
+    "empty": "Todavía no anotó juegos para jugar.",
+    "pageTitle": "Quiero jugar"
   }
 }

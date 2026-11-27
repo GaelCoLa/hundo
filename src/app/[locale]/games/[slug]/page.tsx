@@ -16,6 +16,7 @@ import { TiltCard } from "@/components/motion/TiltCard";
 import { CommunityScoreCard } from "@/components/games/CommunityScoreCard";
 import { RatingForm, type ExistingRating } from "@/components/rating/RatingForm";
 import { ReviewList } from "@/components/rating/ReviewList";
+import { BacklogButton } from "@/components/games/BacklogButton";
 import { parseReviewSort } from "@/lib/community";
 
 type Params = PageProps<"/[locale]/games/[slug]">["params"];
@@ -98,12 +99,15 @@ async function YourRating({ gameId, slug }: { gameId: number; slug: string }) {
   }
 
   const supabase = await createClient();
-  const { data } = await supabase
-    .from("ratings")
-    .select("score, review, has_spoilers, hours_played, finished_on")
-    .eq("user_id", user.id)
-    .eq("game_id", gameId)
-    .maybeSingle();
+  const [{ data }, { data: backlogRow }] = await Promise.all([
+    supabase
+      .from("ratings")
+      .select("score, review, has_spoilers, hours_played, finished_on")
+      .eq("user_id", user.id)
+      .eq("game_id", gameId)
+      .maybeSingle(),
+    supabase.from("backlog").select("game_id").eq("user_id", user.id).eq("game_id", gameId).maybeSingle(),
+  ]);
 
   const existing: ExistingRating | null = data
     ? {
@@ -117,5 +121,11 @@ async function YourRating({ gameId, slug }: { gameId: number; slug: string }) {
 
   // Sin key: re-crear el formulario borraría el mensaje "Guardado". Al terminar
   // de guardar, React vuelve los campos a sus valores iniciales, que ya son los nuevos.
-  return <RatingForm gameId={gameId} existing={existing} />;
+  // Si todavía no lo calificaste, se puede anotar en "Quiero jugar".
+  return (
+    <div className="flex flex-col gap-4">
+      {existing ? null : <BacklogButton gameId={gameId} inBacklog={backlogRow !== null} />}
+      <RatingForm gameId={gameId} existing={existing} />
+    </div>
+  );
 }
