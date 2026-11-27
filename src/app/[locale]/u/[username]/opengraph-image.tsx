@@ -1,7 +1,7 @@
 // Imagen al compartir un perfil: foto (o inicial), @usuario y sus números.
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
-import { SHARE_SIZE, ShareCard } from "@/components/share/ShareCard";
+import { SHARE_SIZE, ShareCard, shareImageOptions } from "@/components/share/ShareCard";
 import { getPublicProfileCard } from "@/lib/explore";
 import { avatarPublicUrl } from "@/lib/profile-input";
 
@@ -24,6 +24,6 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
         stats={t("profileStats", { count: profile.count, hours: profile.hours })}
       />
     ),
-    size,
+    await shareImageOptions([`@${profile.username}`, profile.username[0]], [profile.displayName, t("profileStats", { count: profile.count, hours: profile.hours })]),
   );
 }

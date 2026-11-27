@@ -2,6 +2,8 @@
 // pega un link de Hundo en WhatsApp, Discord o Twitter. Lo dibuja ImageResponse
 // (next/og), que entiende un subconjunto de CSS: todo con flexbox y estilos en
 // línea. Las imágenes externas (portadas de IGDB) se descargan al generarla.
+import { loadGoogleFont } from "@/lib/share";
+
 type Props = {
   title: string;
   subtitle?: string;
@@ -18,9 +20,30 @@ type Props = {
 
 export const SHARE_SIZE = { width: 1200, height: 630 };
 
+type Texts = (string | number | null | undefined)[];
+const join = (xs: Texts) => xs.filter((x) => x !== null && x !== undefined).join(" ");
+
+/**
+ * Opciones para ImageResponse con las tipografías de Hundo, descargando solo
+ * las letras que usa cada imagen: Big Shoulders (títulos y notas) y Figtree
+ * (textos chicos). Hay que registrar las dos: si solo hubiera una, ImageResponse
+ * la usaría también en los textos chicos y mezclaría letras de dos fuentes.
+ */
+export async function shareImageOptions(display: Texts, body: Texts) {
+  const displayText = `${join(display)} hundo100`;
+  const [displayFont, bodyFont] = await Promise.all([
+    loadGoogleFont("Big Shoulders", 900, displayText.toUpperCase() + displayText),
+    loadGoogleFont("Figtree", 500, `${join(body)} ·`),
+  ]);
+  const fonts = [];
+  if (bodyFont) fonts.push({ name: "Body", data: bodyFont, weight: 500 as const, style: "normal" as const });
+  if (displayFont) fonts.push({ name: "Display", data: displayFont, weight: 900 as const, style: "normal" as const });
+  return { ...SHARE_SIZE, fonts };
+}
+
 export function ShareCard({ title, subtitle, imageUrl, initial, score, scoreColor = "#eef1f8", scoreLabel, stats }: Props) {
   return (
-    <div style={{ width: "100%", height: "100%", display: "flex", background: "#0f1424", color: "#eef1f8", padding: 64, position: "relative" }}>
+    <div style={{ width: "100%", height: "100%", display: "flex", background: "#0f1424", color: "#eef1f8", padding: 64, position: "relative", fontFamily: "Body" }}>
       {/* Brillo de color de fondo, como las manchas de luz de la portada del sitio. */}
       <div
         style={{
@@ -48,22 +71,25 @@ export function ShareCard({ title, subtitle, imageUrl, initial, score, scoreColo
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 180,
-              fontWeight: 900,
+              fontFamily: "Display",
+              fontSize: 200,
             }}
           >
             {(initial ?? title[0] ?? "?").toUpperCase()}
           </div>
         )}
         <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: 18 }}>
-          <div style={{ fontSize: title.length > 24 ? 64 : 84, fontWeight: 800, lineHeight: 1, letterSpacing: -2 }}>{title}</div>
+          <div style={{ fontFamily: "Display", fontSize: title.length > 24 ? 76 : 104, lineHeight: 0.95, textTransform: "uppercase" }}>{title}</div>
           {subtitle ? <div style={{ fontSize: 32, color: "#b9c0d4" }}>{subtitle}</div> : null}
           {stats ? <div style={{ fontSize: 30, color: "#9aa3bd" }}>{stats}</div> : null}
-          {score !== undefined ? (
+          {score !== undefined && score !== null ? (
             <div style={{ display: "flex", alignItems: "baseline", gap: 20, marginTop: 12 }}>
-              <div style={{ fontSize: 150, fontWeight: 900, color: scoreColor, lineHeight: 1 }}>{score ?? "—"}</div>
-              {scoreLabel ? <div style={{ fontSize: 40, fontWeight: 700, color: scoreColor }}>{scoreLabel}</div> : null}
+              <div style={{ fontFamily: "Display", fontSize: 170, color: scoreColor, lineHeight: 1 }}>{score}</div>
+              {scoreLabel ? <div style={{ fontFamily: "Display", fontSize: 56, color: scoreColor }}>{scoreLabel}</div> : null}
             </div>
+          ) : scoreLabel ? (
+            // Sin nota de la comunidad todavía: solo el texto, sin un número vacío.
+            <div style={{ fontSize: 34, color: "#9aa3bd", marginTop: 12 }}>{scoreLabel}</div>
           ) : null}
         </div>
       </div>
@@ -85,7 +111,7 @@ export function ShareCard({ title, subtitle, imageUrl, initial, score, scoreColo
         >
           100
         </div>
-        <div style={{ fontSize: 40, fontWeight: 800 }}>hundo</div>
+        <div style={{ fontFamily: "Display", fontSize: 48 }}>hundo</div>
       </div>
     </div>
   );

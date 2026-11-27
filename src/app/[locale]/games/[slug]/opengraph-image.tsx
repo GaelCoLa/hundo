@@ -2,7 +2,7 @@
 // comunidad (o "Sin nota todavía"). Lee la copia del juego guardada en Hundo.
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
-import { SHARE_SIZE, ShareCard } from "@/components/share/ShareCard";
+import { SHARE_SIZE, ShareCard, shareImageOptions } from "@/components/share/ShareCard";
 import { getPublicGame } from "@/lib/explore";
 import { coverUrl } from "@/lib/igdb/map";
 import { getScaleCategory } from "@/lib/scale";
@@ -22,18 +22,23 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   if (!game) return new ImageResponse(<ShareCard title="Hundo" subtitle={t("notFound")} initial="100" />, size);
 
   const category = game.communityScore !== null ? getScaleCategory(game.communityScore) : null;
+  const title = truncateTitle(game.name, 48);
+  const label = category ? ts(category.key) : t("noScore");
   return new ImageResponse(
     (
       <ShareCard
-        title={truncateTitle(game.name, 48)}
+        title={title}
         subtitle={[game.releaseYear, game.genres[0]].filter(Boolean).join(" · ")}
         imageUrl={coverUrl(game.coverImageId, "t_cover_big")}
         score={game.communityScore}
         scoreColor={category?.color}
-        scoreLabel={category ? ts(category.key) : t("noScore")}
+        scoreLabel={label}
         stats={t("ratings", { count: game.ratingsCount })}
       />
     ),
-    size,
+    await shareImageOptions(
+      [title, game.communityScore, category ? label : null],
+      [[game.releaseYear, game.genres[0]].filter(Boolean).join(" · "), t("ratings", { count: game.ratingsCount }), category ? null : label],
+    ),
   );
 }
