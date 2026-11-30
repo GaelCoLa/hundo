@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { validateUsername } from "@/lib/username";
 import { isUsernameTaken } from "@/lib/username-db";
 import { safeNextPath } from "@/lib/safe-next";
+import { oauthRedirectTo } from "@/lib/auth-helpers";
 import { routing, type Locale } from "@/i18n/routing";
 
 export type AuthErrorCode =
@@ -112,6 +113,54 @@ export async function resendConfirmation(localeArg: string, _prev: AuthState, fo
   }
   // Por privacidad respondemos igual exista o no la cuenta.
   return { resent: true };
+}
+
+/**
+ * "Continuar con Google": le pedimos a Supabase la dirección de Google para
+ * autorizar y mandamos al visitante ahí. Al volver, pasa por /auth/confirm
+ * (que crea la sesión) y después por /welcome (para elegir usuario si es nuevo).
+ */
+export async function signInWithGoogle(localeArg: string, formData: FormData): Promise<void> {
+  const locale = safeLocale(localeArg);
+  const supabase = await createClient();
+  const origin = (await headers()).get("origin") ?? "";
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: oauthRedirectTo(origin, locale, formData.get("next")) },
+  });
+  if (error || !data.url) {
+    console.error("google sign-in failed", error?.code, error?.message);
+    redirect(`/${locale}/login?oauth_error=1`);
+  }
+  redirect(data.url);
+}
+
+/**
+ * Quien entra con Google por primera vez tiene un usuario provisorio
+ * (player_xxxxxxxx). Acá elige el suyo, con las mismas reglas del registro.
+ */
+export async function chooseUsername(localeArg: string, _prev: AuthState, formData: FormData): Promise<AuthState> {
+  const locale = safeLocale(localeArg);
+  const username = validateUsername(String(formData.get("username") ?? ""));
+  if (!username.ok) return { error: username.error };
+
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  const userId = data?.claims?.sub;
+  if (!userId) redirect(`/${locale}/login`);
+
+  if (await isUsernameTaken(supabase, username.value)) return { error: "username_taken" };
+
+  // RLS: cada uno solo puede modificar su propia fila de profiles.
+  const { error } = await supabase.from("profiles").update({ username: username.value }).eq("id", userId);
+  if (error) {
+    // 23505 = el índice único rechazó el nombre (alguien lo eligió recién).
+    if (error.code === "23505") return { error: "username_taken" };
+    console.error("chooseUsername failed", error.code, error.message);
+    return { error: "unknown" };
+  }
+  const next = safeNextPath(formData.get("next"));
+  redirect(next === "/" ? `/${locale}` : `/${locale}${next}`);
 }
 
 export async function logOut(localeArg: string): Promise<void> {

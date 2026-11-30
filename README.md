@@ -89,6 +89,11 @@ Cada una termina mostrando `... tests passed`; si algo falla, Postgres corta con
   - Servidor `smtp-relay.brevo.com`, puerto `587`, usuario = el *Login* de Brevo (Settings → SMTP y API).
   - ⚠️ **La clave SMTP `hundo-supabase` vence el 16/11/2027.** Antes de esa fecha: generar una nueva en Brevo y pegarla en Supabase hundo-prod → SMTP Settings → Password. Si vence, nadie nuevo puede registrarse (los emails dejan de salir sin mostrar error).
   - No activar "IP autorizadas" en Brevo: Supabase envía desde IPs que cambian.
+- **Entrar con Google:** un cliente OAuth en Google Cloud (APIs & Services → Credentials → OAuth client ID → Web application) sirve para los dos proyectos.
+  - *Authorized redirect URIs:* `https://emrebckwpeuzcneeqkkn.supabase.co/auth/v1/callback` (prod) y `https://gxfxclgkyncjwzlnpspd.supabase.co/auth/v1/callback` (dev).
+  - En cada proyecto de Supabase → Authentication → Sign In / Providers → Google: activarlo y pegar el Client ID y el Client Secret.
+  - *Redirect URLs* tiene que incluir `https://hundo-brown.vercel.app/**` en prod y `http://localhost:3000/**` en dev.
+  - Quien entra con Google por primera vez recibe un usuario provisorio (`player_xxxxxxxx`) y `/welcome` le pide elegir el suyo.
 
 ## Documentación
 

@@ -115,7 +115,14 @@
       "2": "Aceptable",
       "3": "Fuerte",
       "4": "Muy fuerte"
-    }
+    },
+    "googleCta": "Continuar con Google",
+    "googlePending": "Abriendo Google…",
+    "orEmail": "o con tu mail",
+    "welcomeTitle": "¡Bienvenido!",
+    "welcomeSubtitle": "Elegí tu nombre de usuario: es cómo te van a ver los demás.",
+    "welcomeCta": "Empezar",
+    "welcomePending": "Guardando…"
   },
   "settings": {
     "title": "Configuración",

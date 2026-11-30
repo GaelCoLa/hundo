@@ -33,3 +33,23 @@ export function oauthRedirectTo(origin: string, locale: string, next: unknown): 
   const welcome = `/${locale}/welcome?next=${encodeURIComponent(safeNextPath(next))}`;
   return `${origin}/auth/confirm?next=${encodeURIComponent(welcome)}`;
 }
+
+/**
+ * Sugerencia de usuario a partir del nombre que manda Google ("José Pérez" →
+ * "jose_perez"): sin tildes, en minúsculas, espacios como "_", solo a-z 0-9 _,
+ * hasta 20 caracteres. Si no queda algo válido (menos de 3), devuelve "".
+ */
+export function suggestUsername(name: unknown): string {
+  if (typeof name !== "string") return "";
+  const value = name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, "_")
+    .replace(/[^a-z0-9_]/g, "")
+    .replace(/_+/g, "_")
+    .slice(0, 20)
+    .replace(/^_+|_+$/g, "");
+  return value.length >= 3 ? value : "";
+}

@@ -3,16 +3,19 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { locale } from "next/root-params";
 import { AuthHeading } from "@/components/auth/AuthHeading";
+import { GoogleButton } from "@/components/auth/GoogleButton";
 import { LogInForm } from "@/components/auth/LogInForm";
 
 export default async function LogInPage() {
   const t = await getTranslations("auth");
+  const lang = await locale();
   return (
     <>
       <AuthHeading title={t("logInTitle")} subtitle={t("logInSubtitle")} />
-      {/* El formulario lee ?next= de la URL, por eso va dentro de <Suspense>. */}
+      {/* Botón y formulario leen ?next= de la URL, por eso van dentro de <Suspense>. */}
       <Suspense>
-        <LogInForm locale={await locale()} />
+        <GoogleButton locale={lang} />
+        <LogInForm locale={lang} />
       </Suspense>
     </>
   );

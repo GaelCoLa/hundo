@@ -29,3 +29,16 @@ test("con datos incorrectos aparece el error", async ({ page }) => {
   // Dentro del formulario: Next tiene otro "alert" invisible (anuncia cambios de página).
   await expect(page.locator("form [role=alert]")).toBeVisible();
 });
+
+test("el botón de Google aparece en las dos pestañas", async ({ page }) => {
+  for (const path of ["/es/login", "/es/signup"]) {
+    await page.goto(path);
+    await expect(page.getByRole("button", { name: "Continuar con Google" })).toBeVisible();
+    await expect(page.getByText("o con tu mail")).toBeVisible();
+  }
+});
+
+test("la bienvenida sin sesión lleva a iniciar sesión", async ({ page }) => {
+  await page.goto("/es/welcome");
+  await expect(page).toHaveURL(/\/es\/login/);
+});
