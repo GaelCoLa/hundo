@@ -8,7 +8,8 @@ import { createClient } from "@/lib/supabase/server";
 import { validateUsername } from "@/lib/username";
 import { isUsernameTaken } from "@/lib/username-db";
 import { safeNextPath } from "@/lib/safe-next";
-import { oauthRedirectTo, resetResponse } from "@/lib/auth-helpers";
+import { oauthRedirectTo } from "@/lib/auth-helpers";
+import { hasRecoverySession } from "@/lib/auth";
 import { routing, type Locale } from "@/i18n/routing";
 
 export type AuthErrorCode =
@@ -22,6 +23,7 @@ export type AuthErrorCode =
   | "email_not_confirmed"
   | "resend_too_soon"
   | "reset_expired"
+  | "same_password"
   | "unknown";
 
 export type AuthState = { error?: AuthErrorCode; checkEmail?: boolean; resent?: boolean; sent?: boolean; updated?: boolean };
@@ -179,15 +181,19 @@ export async function requestPasswordReset(localeArg: string, _prev: AuthState, 
     redirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(`/${locale}/reset-password`)}`,
   });
   if (error) console.error("reset request failed", error.code, error.message);
-  // Misma respuesta exista o no la cuenta (ver resetResponse).
-  return resetResponse(error) === "sent" ? { sent: true } : { error: "resend_too_soon" };
+  // Siempre la misma respuesta, exista o no la cuenta: así nadie averigua qué
+  // mails están registrados. Ni el "esperá un minuto" (429): Supabase solo lo
+  // devuelve si la cuenta existe y ya pidió un mail hace poco.
+  return { sent: true };
 }
 
-/** Guarda la contraseña nueva. Solo funciona con la sesión que abrió el link del mail. */
+/**
+ * Guarda la contraseña nueva. Solo con una sesión abierta por el link del mail
+ * hace menos de una hora: una sesión común no alcanza (ver hasRecentRecovery).
+ */
 export async function updatePassword(_localeArg: string, _prev: AuthState, formData: FormData): Promise<AuthState> {
+  if (!(await hasRecoverySession())) return { error: "reset_expired" };
   const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  if (!data?.claims?.sub) return { error: "reset_expired" };
 
   const password = String(formData.get("password") ?? "");
   if (password.length < MIN_PASSWORD) return { error: "password_too_short" };
@@ -195,6 +201,7 @@ export async function updatePassword(_localeArg: string, _prev: AuthState, formD
   const { error } = await supabase.auth.updateUser({ password });
   if (error) {
     if (error.code === "weak_password") return { error: "password_too_short" };
+    if (error.code === "same_password") return { error: "same_password" };
     if (error.code === "session_expired" || error.code === "session_not_found") return { error: "reset_expired" };
     console.error("updatePassword failed", error.code, error.message);
     return { error: "unknown" };

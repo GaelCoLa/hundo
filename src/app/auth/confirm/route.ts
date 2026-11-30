@@ -3,10 +3,13 @@
 //   - ?token_hash=...&type=email  (plantilla personalizada; funciona en cualquier dispositivo)
 //   - ?code=...                   (plantilla por defecto; mismo navegador donde se registró)
 // Si sale bien, la persona queda con sesión iniciada y vuelve a la página.
+// Si falla (link vencido, ya usado, o canceló en Google), vuelve a la pantalla
+// que corresponde a lo que estaba haciendo (ver confirmFailurePath).
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { safeNextPath } from "@/lib/safe-next";
+import { confirmFailurePath } from "@/lib/auth-helpers";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
@@ -24,5 +27,5 @@ export async function GET(request: NextRequest) {
     ok = !(await supabase.auth.exchangeCodeForSession(code)).error;
   }
 
-  return NextResponse.redirect(new URL(ok ? next : "/login?confirm_error=1", origin));
+  return NextResponse.redirect(new URL(ok ? next : confirmFailurePath(next, type), origin));
 }

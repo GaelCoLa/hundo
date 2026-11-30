@@ -94,7 +94,8 @@
       "unknown": "Algo falló de nuestro lado. Probá de nuevo en un momento.",
       "resend_too_soon": "Acabamos de mandarte uno. Esperá un minuto antes de pedir otro.",
       "oauth_failed": "No pudimos iniciar sesión con Google. Probá de nuevo.",
-      "reset_expired": "El link venció o ya se usó. Pedí otro."
+      "reset_expired": "El link venció o ya se usó. Pedí otro.",
+      "same_password": "Esa ya es tu contraseña actual: elegí una distinta."
     },
     "resendCta": "Reenviar email de confirmación",
     "resendHint": "Escribí tu email arriba y te mandamos un enlace nuevo.",

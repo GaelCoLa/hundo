@@ -1,16 +1,16 @@
 // /reset-password: se llega desde el link del mail, que abre una sesión de
 // recuperación (vía /auth/confirm). Sin esa sesión (link vencido, ya usado o
 // página abierta a mano) mostramos el aviso y un botón para pedir otro link.
+// Una sesión común tampoco alcanza: tiene que venir del link (hasRecentRecovery).
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { locale as rootLocale } from "next/root-params";
 import { AuthHeading } from "@/components/auth/AuthHeading";
 import { ResetExpired, ResetPasswordForm } from "@/components/auth/ResetPasswordForm";
-import { getCurrentUser } from "@/lib/auth";
+import { hasRecoverySession } from "@/lib/auth";
 
 async function Reset() {
-  const user = await getCurrentUser();
-  if (!user) return <ResetExpired />;
+  if (!(await hasRecoverySession())) return <ResetExpired />;
   return <ResetPasswordForm locale={await rootLocale()} />;
 }
 

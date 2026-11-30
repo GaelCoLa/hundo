@@ -57,3 +57,9 @@ test("la contraseña nueva sin el link del mail avisa que venció", async ({ pag
   await expect(page.getByText("Este link venció")).toBeVisible();
   await expect(page.getByRole("link", { name: "Pedir otro link" })).toHaveAttribute("href", "/es/forgot-password");
 });
+
+test("un link de recuperación vencido vuelve a pedir otro", async ({ page }) => {
+  await page.goto("/auth/confirm?code=codigo-falso&next=%2Fes%2Freset-password");
+  await expect(page).toHaveURL(/\/es\/forgot-password\?expired=1/);
+  await expect(page.locator("form [role=alert]")).toContainText("venció");
+});

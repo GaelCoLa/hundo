@@ -5,6 +5,7 @@ import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { hasRecentRecovery } from "@/lib/auth-helpers";
 
 export type CurrentUser = {
   id: string;
@@ -44,3 +45,14 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     avatarUrl: profile.avatar_url,
   };
 });
+
+/**
+ * ¿Esta sesión se abrió con el link de "recuperar contraseña" hace menos de una
+ * hora? Es lo que habilita a cambiar la contraseña sin saber la actual.
+ */
+export async function hasRecoverySession(): Promise<boolean> {
+  await connection();
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  return hasRecentRecovery(data?.claims?.amr, Math.floor(Date.now() / 1000));
+}

@@ -54,11 +54,31 @@ export function suggestUsername(name: unknown): string {
   return value.length >= 3 ? value : "";
 }
 
+/** Cuánto dura el permiso para cambiar la contraseña después de abrir el link. */
+const RECOVERY_WINDOW_SECONDS = 60 * 60;
+
 /**
- * Qué contestar al pedir recuperar la contraseña. Por privacidad la respuesta es
- * la misma exista o no la cuenta (así nadie averigua qué mails están registrados);
- * la única excepción es cuando Supabase pide esperar antes de mandar otro mail.
+ * ¿La sesión se abrió con el link de recuperación hace menos de una hora?
+ * Supabase anota en el token ("amr") cómo se inició cada sesión. Sin este
+ * chequeo, cualquiera con una sesión abierta (una PC compartida, por ejemplo)
+ * podría cambiar la contraseña sin saber la actual.
  */
-export function resetResponse(error: { status?: number } | null): "sent" | "resend_too_soon" {
-  return error?.status === 429 ? "resend_too_soon" : "sent";
+export function hasRecentRecovery(amr: unknown, nowSeconds: number): boolean {
+  if (!Array.isArray(amr)) return false;
+  return amr.some(
+    (entry) =>
+      entry?.method === "recovery" && typeof entry.timestamp === "number" && nowSeconds - entry.timestamp <= RECOVERY_WINDOW_SECONDS,
+  );
+}
+
+/**
+ * A dónde mandar a alguien cuyo link (confirmación, recuperación o vuelta de
+ * Google) falló o venció, según a dónde iba. Conserva el idioma si lo sabe.
+ */
+export function confirmFailurePath(next: string, type: string | null): string {
+  const lang = /^\/(es|en)(\/|\?|$)/.exec(next)?.[1];
+  const prefix = lang ? `/${lang}` : "";
+  if (type === "recovery" || /\/reset-password(\?|$)/.test(next)) return `${prefix}/forgot-password?expired=1`;
+  if (/\/welcome(\?|$)/.test(next)) return `${prefix}/login?oauth_error=1`;
+  return `${prefix}/login?confirm_error=1`;
 }

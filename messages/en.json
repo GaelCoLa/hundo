@@ -94,7 +94,8 @@
       "unknown": "Something went wrong on our side. Try again in a moment.",
       "resend_too_soon": "We just sent one. Wait a minute before requesting another.",
       "oauth_failed": "We couldn't sign you in with Google. Try again.",
-      "reset_expired": "The link expired or was already used. Request another one."
+      "reset_expired": "The link expired or was already used. Request another one.",
+      "same_password": "That's already your current password: pick a different one."
     },
     "resendCta": "Resend confirmation email",
     "resendHint": "Type your email above and we’ll send you a new link.",

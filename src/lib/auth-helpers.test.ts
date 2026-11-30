@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { isPlaceholderUsername, oauthRedirectTo, passwordStrength, resetResponse, suggestUsername } from "@/lib/auth-helpers";
+import { confirmFailurePath, hasRecentRecovery, isPlaceholderUsername, oauthRedirectTo, passwordStrength, suggestUsername } from "@/lib/auth-helpers";
 
 describe("isPlaceholderUsername", () => {
   test("reconoce el usuario provisorio que asigna la base (player_ + 8 hexadecimales)", () => {
@@ -47,10 +47,23 @@ describe("suggestUsername", () => {
   });
 });
 
-describe("resetResponse", () => {
-  test("responde lo mismo exista o no la cuenta; solo avisa si hay que esperar", () => {
-    expect(resetResponse(null)).toBe("sent");
-    expect(resetResponse({ status: 400 })).toBe("sent");
-    expect(resetResponse({ status: 429 })).toBe("resend_too_soon");
+describe("hasRecentRecovery", () => {
+  const now = 1_800_000_000;
+  test("solo una sesión abierta con el link de recuperación, en la última hora", () => {
+    expect(hasRecentRecovery([{ method: "recovery", timestamp: now - 60 }], now)).toBe(true);
+    expect(hasRecentRecovery([{ method: "password", timestamp: now - 60 }], now)).toBe(false);
+    expect(hasRecentRecovery([{ method: "recovery", timestamp: now - 7200 }], now)).toBe(false);
+    expect(hasRecentRecovery(undefined, now)).toBe(false);
+    expect(hasRecentRecovery("recovery", now)).toBe(false);
+  });
+});
+
+describe("confirmFailurePath", () => {
+  test("cada link fallido vuelve a la pantalla que corresponde", () => {
+    expect(confirmFailurePath("/es/reset-password", null)).toBe("/es/forgot-password?expired=1");
+    expect(confirmFailurePath("/", "recovery")).toBe("/forgot-password?expired=1");
+    expect(confirmFailurePath("/en/welcome?next=%2F", null)).toBe("/en/login?oauth_error=1");
+    expect(confirmFailurePath("/es", "email")).toBe("/es/login?confirm_error=1");
+    expect(confirmFailurePath("/", null)).toBe("/login?confirm_error=1");
   });
 });
