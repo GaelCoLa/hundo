@@ -42,3 +42,18 @@ test("la bienvenida sin sesión lleva a iniciar sesión", async ({ page }) => {
   await page.goto("/es/welcome");
   await expect(page).toHaveURL(/\/es\/login/);
 });
+
+test("recuperar contraseña responde lo mismo aunque la cuenta no exista", async ({ page }) => {
+  await page.goto("/es/login");
+  await page.getByRole("link", { name: "¿Olvidaste tu contraseña?" }).click();
+  await expect(page).toHaveURL(/\/es\/forgot-password/);
+  await page.getByRole("textbox", { name: "Email" }).fill("nadie@example.com");
+  await page.getByRole("button", { name: "Mandarme el link" }).click();
+  await expect(page.getByText("Si existe una cuenta con ese mail")).toBeVisible();
+});
+
+test("la contraseña nueva sin el link del mail avisa que venció", async ({ page }) => {
+  await page.goto("/es/reset-password");
+  await expect(page.getByText("Este link venció")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Pedir otro link" })).toHaveAttribute("href", "/es/forgot-password");
+});

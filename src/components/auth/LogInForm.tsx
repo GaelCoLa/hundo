@@ -30,7 +30,15 @@ export function LogInForm({ locale }: { locale: string }) {
       {state.error ? <FormError key={state.error + String(pending)}>{t(`errors.${state.error}`)}</FormError> : null}
       <input type="hidden" name="next" value={next} />
       <Field label={t("email")} icon="mail" name="email" type="email" autoComplete="email" placeholder={t("emailPlaceholder")} required />
-      <PasswordField label={t("password")} autoComplete="current-password" />
+      <PasswordField
+        label={t("password")}
+        autoComplete="current-password"
+        aside={
+          <Link href="/forgot-password" className="text-xs font-semibold text-accent hover:underline">
+            {t("forgotLink")}
+          </Link>
+        }
+      />
       <SubmitButton pending={pending} pendingLabel={t("logInPending")}>
         {t("logInCta")}
       </SubmitButton>

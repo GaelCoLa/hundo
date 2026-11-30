@@ -93,7 +93,8 @@
       "confirm_failed": "No pudimos iniciar tu sesión con ese enlace. Si ya confirmaste tu email, ingresá con tu contraseña. Si no, pedí un enlace nuevo abajo.",
       "unknown": "Algo falló de nuestro lado. Probá de nuevo en un momento.",
       "resend_too_soon": "Acabamos de mandarte uno. Esperá un minuto antes de pedir otro.",
-      "oauth_failed": "No pudimos iniciar sesión con Google. Probá de nuevo."
+      "oauth_failed": "No pudimos iniciar sesión con Google. Probá de nuevo.",
+      "reset_expired": "El link venció o ya se usó. Pedí otro."
     },
     "resendCta": "Reenviar email de confirmación",
     "resendHint": "Escribí tu email arriba y te mandamos un enlace nuevo.",
@@ -122,7 +123,24 @@
     "welcomeTitle": "¡Bienvenido!",
     "welcomeSubtitle": "Elegí tu nombre de usuario: es cómo te van a ver los demás.",
     "welcomeCta": "Empezar",
-    "welcomePending": "Guardando…"
+    "welcomePending": "Guardando…",
+    "forgotLink": "¿Olvidaste tu contraseña?",
+    "forgotTitle": "Recuperá tu cuenta",
+    "forgotSubtitle": "Escribí tu mail y te mandamos un link para crear una contraseña nueva.",
+    "forgotCta": "Mandarme el link",
+    "forgotPending": "Enviando…",
+    "forgotSent": "Si existe una cuenta con ese mail, te mandamos un link para crear una contraseña nueva. Revisá también Spam.",
+    "backToLogin": "Volver a iniciar sesión",
+    "resetTitle": "Contraseña nueva",
+    "resetSubtitle": "Elegí una contraseña que no uses en otros sitios.",
+    "newPassword": "Contraseña nueva",
+    "resetCta": "Guardar contraseña",
+    "resetPending": "Guardando…",
+    "resetDone": "Listo: tu contraseña nueva ya funciona.",
+    "resetDoneCta": "Ir al inicio",
+    "resetExpiredTitle": "Este link venció",
+    "resetExpiredBody": "El link para cambiar la contraseña venció o ya se usó. Pedí otro y abrilo en este mismo navegador.",
+    "resetExpiredCta": "Pedir otro link"
   },
   "settings": {
     "title": "Configuración",

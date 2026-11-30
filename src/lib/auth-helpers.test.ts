@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { isPlaceholderUsername, oauthRedirectTo, passwordStrength, suggestUsername } from "@/lib/auth-helpers";
+import { isPlaceholderUsername, oauthRedirectTo, passwordStrength, resetResponse, suggestUsername } from "@/lib/auth-helpers";
 
 describe("isPlaceholderUsername", () => {
   test("reconoce el usuario provisorio que asigna la base (player_ + 8 hexadecimales)", () => {
@@ -44,5 +44,13 @@ describe("suggestUsername", () => {
     expect(suggestUsername("李")).toBe("");
     expect(suggestUsername("Al")).toBe("");
     expect(suggestUsername(undefined)).toBe("");
+  });
+});
+
+describe("resetResponse", () => {
+  test("responde lo mismo exista o no la cuenta; solo avisa si hay que esperar", () => {
+    expect(resetResponse(null)).toBe("sent");
+    expect(resetResponse({ status: 400 })).toBe("sent");
+    expect(resetResponse({ status: 429 })).toBe("resend_too_soon");
   });
 });

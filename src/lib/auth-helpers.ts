@@ -53,3 +53,12 @@ export function suggestUsername(name: unknown): string {
     .replace(/^_+|_+$/g, "");
   return value.length >= 3 ? value : "";
 }
+
+/**
+ * Qué contestar al pedir recuperar la contraseña. Por privacidad la respuesta es
+ * la misma exista o no la cuenta (así nadie averigua qué mails están registrados);
+ * la única excepción es cuando Supabase pide esperar antes de mandar otro mail.
+ */
+export function resetResponse(error: { status?: number } | null): "sent" | "resend_too_soon" {
+  return error?.status === 429 ? "resend_too_soon" : "sent";
+}

@@ -93,7 +93,8 @@
       "confirm_failed": "We couldn’t sign you in with that link. If you already confirmed your email, log in with your password. Otherwise, request a new link below.",
       "unknown": "Something went wrong on our side. Try again in a moment.",
       "resend_too_soon": "We just sent one. Wait a minute before requesting another.",
-      "oauth_failed": "We couldn't sign you in with Google. Try again."
+      "oauth_failed": "We couldn't sign you in with Google. Try again.",
+      "reset_expired": "The link expired or was already used. Request another one."
     },
     "resendCta": "Resend confirmation email",
     "resendHint": "Type your email above and we’ll send you a new link.",
@@ -122,7 +123,24 @@
     "welcomeTitle": "Welcome!",
     "welcomeSubtitle": "Pick your username: it's how others will see you.",
     "welcomeCta": "Get started",
-    "welcomePending": "Saving…"
+    "welcomePending": "Saving…",
+    "forgotLink": "Forgot your password?",
+    "forgotTitle": "Recover your account",
+    "forgotSubtitle": "Enter your email and we'll send you a link to create a new password.",
+    "forgotCta": "Send me the link",
+    "forgotPending": "Sending…",
+    "forgotSent": "If an account exists with that email, we sent you a link to create a new password. Check your Spam folder too.",
+    "backToLogin": "Back to sign in",
+    "resetTitle": "New password",
+    "resetSubtitle": "Pick a password you don't use on other sites.",
+    "newPassword": "New password",
+    "resetCta": "Save password",
+    "resetPending": "Saving…",
+    "resetDone": "Done: your new password works now.",
+    "resetDoneCta": "Go to home",
+    "resetExpiredTitle": "This link expired",
+    "resetExpiredBody": "The password link expired or was already used. Request another one and open it in this same browser.",
+    "resetExpiredCta": "Request another link"
   },
   "settings": {
     "title": "Settings",

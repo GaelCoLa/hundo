@@ -94,6 +94,8 @@ Cada una termina mostrando `... tests passed`; si algo falla, Postgres corta con
   - En cada proyecto de Supabase → Authentication → Sign In / Providers → Google: activarlo y pegar el Client ID y el Client Secret.
   - *Redirect URLs* tiene que incluir `https://hundo-brown.vercel.app/**` en prod y `http://localhost:3000/**` en dev.
   - Quien entra con Google por primera vez recibe un usuario provisorio (`player_xxxxxxxx`) y `/welcome` le pide elegir el suyo.
+- **Recuperar la contraseña:** `/forgot-password` manda el mail; el link abre `/reset-password`. Para que funcione aunque el mail se abra en otro dispositivo, en Supabase → Authentication → Emails → *Reset password*, el link del template conviene que sea:
+  `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/es/reset-password`
 
 ## Documentación
 

@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { validateUsername } from "@/lib/username";
 import { isUsernameTaken } from "@/lib/username-db";
 import { safeNextPath } from "@/lib/safe-next";
-import { oauthRedirectTo } from "@/lib/auth-helpers";
+import { oauthRedirectTo, resetResponse } from "@/lib/auth-helpers";
 import { routing, type Locale } from "@/i18n/routing";
 
 export type AuthErrorCode =
@@ -21,9 +21,10 @@ export type AuthErrorCode =
   | "invalid_credentials"
   | "email_not_confirmed"
   | "resend_too_soon"
+  | "reset_expired"
   | "unknown";
 
-export type AuthState = { error?: AuthErrorCode; checkEmail?: boolean; resent?: boolean };
+export type AuthState = { error?: AuthErrorCode; checkEmail?: boolean; resent?: boolean; sent?: boolean; updated?: boolean };
 
 const MIN_PASSWORD = 8;
 
@@ -161,6 +162,44 @@ export async function chooseUsername(localeArg: string, _prev: AuthState, formDa
   }
   const next = safeNextPath(formData.get("next"));
   redirect(next === "/" ? `/${locale}` : `/${locale}${next}`);
+}
+
+/**
+ * "¿Olvidaste tu contraseña?": Supabase manda un mail con un link que abre una
+ * sesión de recuperación y lleva a /reset-password.
+ */
+export async function requestPasswordReset(localeArg: string, _prev: AuthState, formData: FormData): Promise<AuthState> {
+  const locale = safeLocale(localeArg);
+  const email = String(formData.get("email") ?? "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "invalid_email" };
+
+  const supabase = await createClient();
+  const origin = (await headers()).get("origin") ?? "";
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(`/${locale}/reset-password`)}`,
+  });
+  if (error) console.error("reset request failed", error.code, error.message);
+  // Misma respuesta exista o no la cuenta (ver resetResponse).
+  return resetResponse(error) === "sent" ? { sent: true } : { error: "resend_too_soon" };
+}
+
+/** Guarda la contraseña nueva. Solo funciona con la sesión que abrió el link del mail. */
+export async function updatePassword(_localeArg: string, _prev: AuthState, formData: FormData): Promise<AuthState> {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  if (!data?.claims?.sub) return { error: "reset_expired" };
+
+  const password = String(formData.get("password") ?? "");
+  if (password.length < MIN_PASSWORD) return { error: "password_too_short" };
+
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    if (error.code === "weak_password") return { error: "password_too_short" };
+    if (error.code === "session_expired" || error.code === "session_not_found") return { error: "reset_expired" };
+    console.error("updatePassword failed", error.code, error.message);
+    return { error: "unknown" };
+  }
+  return { updated: true };
 }
 
 export async function logOut(localeArg: string): Promise<void> {
