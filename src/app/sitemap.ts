@@ -20,7 +20,7 @@ async function ratedGameSlugs(): Promise<{ slug: string; updated_at: string }[]>
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
-  const pages = ["", "/games", "/reviews", "/players", "/how-scores-work"];
+  const pages = ["", "/games", "/reviews", "/players", "/how-scores-work", "/privacy"];
   const games = await ratedGameSlugs();
   return ["es", "en"].flatMap((lang) => [
     ...pages.map((p) => ({ url: `${base}/${lang}${p}` })),

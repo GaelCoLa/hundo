@@ -141,7 +141,8 @@
     "resetDoneCta": "Ir al inicio",
     "resetExpiredTitle": "Este link venció",
     "resetExpiredBody": "El link para cambiar la contraseña venció o ya se usó. Pedí otro y abrilo en este mismo navegador.",
-    "resetExpiredCta": "Pedir otro link"
+    "resetExpiredCta": "Pedir otro link",
+    "privacyLink": "Privacidad"
   },
   "settings": {
     "title": "Configuración",
@@ -424,5 +425,26 @@
     "body": "No pudimos cargar esta página. Puede ser algo momentáneo: probá de nuevo en unos segundos.",
     "retry": "Reintentar",
     "home": "Ir al inicio"
+  },
+  "privacy": {
+    "title": "Privacidad",
+    "intro": "Hundo es un proyecto personal para calificar videojuegos. Guardamos lo mínimo para que funcione, no vendemos datos y no mostramos publicidad.",
+    "updated": "Última actualización: 30 de noviembre de 2026.",
+    "collectTitle": "Qué guardamos",
+    "collectBody": "Tu mail y tu contraseña (cifrada), tu nombre de usuario y lo que agregues al perfil (nombre, foto, bio). También lo que hacés en el sitio: calificaciones, reseñas, votos de «útil», a quién seguís, tu lista de pendientes, tu Top 5 y tus notificaciones.",
+    "useTitle": "Para qué lo usamos",
+    "useBody": "Solo para que Hundo funcione: iniciar tu sesión, mostrar tu perfil y tus reseñas, calcular la nota de la comunidad y avisarte cuando alguien te sigue o vota tus reseñas. El mail se usa para confirmar la cuenta y para recuperar la contraseña; no mandamos newsletters.",
+    "googleTitle": "Si entrás con Google",
+    "googleBody": "Google nos comparte tu mail, tu nombre y tu foto de perfil. Usamos el mail para tu cuenta y el nombre solo para sugerirte un nombre de usuario. No accedemos a nada más de tu cuenta de Google.",
+    "servicesTitle": "Servicios que usamos",
+    "servicesBody": "Supabase guarda la base de datos y las cuentas (servidores en São Paulo). Vercel aloja el sitio y mide visitas de forma anónima, sin cookies. Brevo envía los mails de confirmación y recuperación. Los datos de los juegos vienen de IGDB; ahí no mandamos datos tuyos.",
+    "cookiesTitle": "Cookies",
+    "cookiesBody": "Solo usamos las cookies necesarias para mantener tu sesión iniciada. No hay cookies de publicidad ni de seguimiento.",
+    "publicTitle": "Qué es público",
+    "publicBody": "Tu nombre de usuario, tu perfil, tus calificaciones, reseñas y Top 5 son públicos: cualquiera los puede ver. Tu mail nunca se muestra.",
+    "deleteTitle": "Borrar tu cuenta",
+    "deleteBody": "Podés borrar tu cuenta cuando quieras desde Configuración. Se borran tu perfil, tus calificaciones y reseñas, tus votos, a quién seguís y tu Top 5, y no se puede deshacer.",
+    "settingsHint": "Para editar tu perfil o borrar tu cuenta:",
+    "settingsLink": "ir a Configuración"
   }
 }

@@ -6,6 +6,7 @@ import { Suspense, type ReactNode } from "react";
 import { AuthDecor } from "@/components/auth/AuthDecor";
 import { AuthTabs } from "@/components/auth/AuthTabs";
 import { Logo } from "@/components/Logo";
+import { PrivacyLink } from "@/components/auth/PrivacyLink";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
@@ -28,6 +29,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           <AuthTabs />
         </Suspense>
         {children}
+        <PrivacyLink />
       </section>
     </main>
   );

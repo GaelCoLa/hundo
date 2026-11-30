@@ -63,3 +63,10 @@ test("un link de recuperación vencido vuelve a pedir otro", async ({ page }) =>
   await expect(page).toHaveURL(/\/es\/forgot-password\?expired=1/);
   await expect(page.locator("form [role=alert]")).toContainText("venció");
 });
+
+test("la política de privacidad se abre desde la tarjeta de cuenta", async ({ page }) => {
+  await page.goto("/es/login");
+  await page.getByRole("link", { name: "Privacidad" }).click();
+  await expect(page).toHaveURL(/\/es\/privacy/);
+  await expect(page.getByRole("heading", { name: "Si entrás con Google" })).toBeVisible();
+});

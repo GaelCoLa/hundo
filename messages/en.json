@@ -141,7 +141,8 @@
     "resetDoneCta": "Go to home",
     "resetExpiredTitle": "This link expired",
     "resetExpiredBody": "The password link expired or was already used. Request another one and open it in this same browser.",
-    "resetExpiredCta": "Request another link"
+    "resetExpiredCta": "Request another link",
+    "privacyLink": "Privacy"
   },
   "settings": {
     "title": "Settings",
@@ -424,5 +425,26 @@
     "body": "We couldn't load this page. It may be temporary: try again in a few seconds.",
     "retry": "Try again",
     "home": "Go home"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "Hundo is a personal project for rating video games. We keep the minimum it needs to work, we don't sell data and we don't show ads.",
+    "updated": "Last updated: November 30, 2026.",
+    "collectTitle": "What we store",
+    "collectBody": "Your email and password (encrypted), your username and anything you add to your profile (name, photo, bio). Also what you do on the site: ratings, reviews, \"helpful\" votes, who you follow, your backlog, your Top 5 and your notifications.",
+    "useTitle": "What we use it for",
+    "useBody": "Only to make Hundo work: signing you in, showing your profile and reviews, computing the community score and letting you know when someone follows you or votes on your reviews. Your email is used to confirm your account and to recover your password; we don't send newsletters.",
+    "googleTitle": "If you sign in with Google",
+    "googleBody": "Google shares your email, name and profile picture with us. We use the email for your account and the name only to suggest a username. We don't access anything else in your Google account.",
+    "servicesTitle": "Services we use",
+    "servicesBody": "Supabase stores the database and accounts (servers in São Paulo). Vercel hosts the site and counts visits anonymously, without cookies. Brevo sends the confirmation and recovery emails. Game data comes from IGDB; we don't send any of your data there.",
+    "cookiesTitle": "Cookies",
+    "cookiesBody": "We only use the cookies needed to keep you signed in. There are no advertising or tracking cookies.",
+    "publicTitle": "What is public",
+    "publicBody": "Your username, profile, ratings, reviews and Top 5 are public: anyone can see them. Your email is never shown.",
+    "deleteTitle": "Deleting your account",
+    "deleteBody": "You can delete your account at any time from Settings. Your profile, ratings and reviews, votes, follows and Top 5 are deleted, and it can't be undone.",
+    "settingsHint": "To edit your profile or delete your account:",
+    "settingsLink": "go to Settings"
   }
 }
