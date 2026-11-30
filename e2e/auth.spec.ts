@@ -1,0 +1,31 @@
+// Pantallas de cuenta (sin iniciar sesión de verdad): pestañas, ojito de la
+// contraseña y el error con datos incorrectos. No usa datos reales.
+import { expect, test } from "@playwright/test";
+
+test("las pestañas llevan de iniciar sesión a registrarse", async ({ page }) => {
+  await page.goto("/es/login");
+  const tabs = page.getByRole("navigation", { name: "Iniciar sesión o registrarse" });
+  await expect(tabs.getByRole("link", { name: "Iniciar sesión" })).toHaveAttribute("aria-current", "page");
+  await tabs.getByRole("link", { name: "Registrarse" }).click();
+  await expect(page).toHaveURL(/\/es\/signup/);
+  await expect(page.getByRole("textbox", { name: "Usuario" })).toBeVisible();
+});
+
+test("el ojito muestra y oculta la contraseña", async ({ page }) => {
+  await page.goto("/es/login");
+  const password = page.getByRole("textbox", { name: "Contraseña" }).or(page.locator("#field-password")).first();
+  await expect(password).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Mostrar contraseña" }).click();
+  await expect(password).toHaveAttribute("type", "text");
+  await page.getByRole("button", { name: "Ocultar contraseña" }).click();
+  await expect(password).toHaveAttribute("type", "password");
+});
+
+test("con datos incorrectos aparece el error", async ({ page }) => {
+  await page.goto("/es/login");
+  await page.getByRole("textbox", { name: "Email" }).fill("nadie@example.com");
+  await page.locator("#field-password").fill("contrasena-falsa");
+  await page.getByRole("button", { name: "Ingresar" }).click();
+  // Dentro del formulario: Next tiene otro "alert" invisible (anuncia cambios de página).
+  await expect(page.locator("form [role=alert]")).toBeVisible();
+});

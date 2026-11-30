@@ -69,7 +69,7 @@
   },
   "auth": {
     "signUpTitle": "Creá tu cuenta",
-    "logInTitle": "Hola de nuevo",
+    "logInTitle": "Iniciá sesión",
     "username": "Usuario",
     "usernameHint": "De 3 a 20 caracteres: letras, números y _",
     "email": "Email",
@@ -92,11 +92,30 @@
       "email_not_confirmed": "Primero confirmá tu email. Revisá tu bandeja y la carpeta de Spam, o pedí un enlace nuevo abajo.",
       "confirm_failed": "No pudimos iniciar tu sesión con ese enlace. Si ya confirmaste tu email, ingresá con tu contraseña. Si no, pedí un enlace nuevo abajo.",
       "unknown": "Algo falló de nuestro lado. Probá de nuevo en un momento.",
-      "resend_too_soon": "Acabamos de mandarte uno. Esperá un minuto antes de pedir otro."
+      "resend_too_soon": "Acabamos de mandarte uno. Esperá un minuto antes de pedir otro.",
+      "oauth_failed": "No pudimos iniciar sesión con Google. Probá de nuevo."
     },
     "resendCta": "Reenviar email de confirmación",
     "resendHint": "Escribí tu email arriba y te mandamos un enlace nuevo.",
-    "resendDone": "Si ese email tiene una cuenta sin confirmar, ya va en camino un enlace nuevo. Revisá también Spam."
+    "resendDone": "Si ese email tiene una cuenta sin confirmar, ya va en camino un enlace nuevo. Revisá también Spam.",
+    "logInSubtitle": "Qué bueno verte de nuevo.",
+    "signUpSubtitle": "Calificá tus juegos y mirá qué opina la comunidad.",
+    "tabsLabel": "Iniciar sesión o registrarse",
+    "tabLogIn": "Iniciar sesión",
+    "tabSignUp": "Registrarse",
+    "logInPending": "Ingresando…",
+    "signUpPending": "Creando tu cuenta…",
+    "emailPlaceholder": "tu@mail.com",
+    "usernamePlaceholder": "tu_usuario",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "strength": {
+      "0": "Muy corta: al menos 8 caracteres",
+      "1": "Débil",
+      "2": "Aceptable",
+      "3": "Fuerte",
+      "4": "Muy fuerte"
+    }
   },
   "settings": {
     "title": "Configuración",

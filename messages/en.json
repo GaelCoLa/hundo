@@ -69,7 +69,7 @@
   },
   "auth": {
     "signUpTitle": "Create your account",
-    "logInTitle": "Welcome back",
+    "logInTitle": "Sign in",
     "username": "Username",
     "usernameHint": "3 to 20 characters: letters, numbers and _",
     "email": "Email",
@@ -92,11 +92,30 @@
       "email_not_confirmed": "Confirm your email first. Check your inbox and Spam folder, or request a new link below.",
       "confirm_failed": "We couldn’t sign you in with that link. If you already confirmed your email, log in with your password. Otherwise, request a new link below.",
       "unknown": "Something went wrong on our side. Try again in a moment.",
-      "resend_too_soon": "We just sent one. Wait a minute before requesting another."
+      "resend_too_soon": "We just sent one. Wait a minute before requesting another.",
+      "oauth_failed": "We couldn't sign you in with Google. Try again."
     },
     "resendCta": "Resend confirmation email",
     "resendHint": "Type your email above and we’ll send you a new link.",
-    "resendDone": "If that email has an unconfirmed account, a new link is on its way. Check your Spam folder too."
+    "resendDone": "If that email has an unconfirmed account, a new link is on its way. Check your Spam folder too.",
+    "logInSubtitle": "Good to see you again.",
+    "signUpSubtitle": "Rate your games and see what the community thinks.",
+    "tabsLabel": "Sign in or sign up",
+    "tabLogIn": "Sign in",
+    "tabSignUp": "Sign up",
+    "logInPending": "Signing in…",
+    "signUpPending": "Creating your account…",
+    "emailPlaceholder": "you@mail.com",
+    "usernamePlaceholder": "your_username",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "strength": {
+      "0": "Too short: at least 8 characters",
+      "1": "Weak",
+      "2": "Fair",
+      "3": "Strong",
+      "4": "Very strong"
+    }
   },
   "settings": {
     "title": "Settings",
