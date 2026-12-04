@@ -446,5 +446,8 @@
     "deleteBody": "Podés borrar tu cuenta cuando quieras desde Configuración. Se borran tu perfil, tus calificaciones y reseñas, tus votos, a quién seguís y tu Top 5, y no se puede deshacer.",
     "settingsHint": "Para editar tu perfil o borrar tu cuenta:",
     "settingsLink": "ir a Configuración"
+  },
+  "common": {
+    "close": "Cerrar"
   }
 }

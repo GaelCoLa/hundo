@@ -51,3 +51,22 @@ test("el feed pide iniciar sesión", async ({ page }) => {
   await page.goto("/es/feed");
   await expect(page).toHaveURL(/\/es\/login\?next=%2Ffeed|\/es\/login\?next=\/feed/);
 });
+
+test("seguidores se abre en una ventana y se cierra con Escape", async ({ page }) => {
+  await page.goto("/es/u/ana_plays");
+  await page.getByRole("link", { name: /seguidor/i }).first().click();
+  await expect(page).toHaveURL(/\/es\/u\/ana_plays\/followers/);
+  const dialog = page.getByRole("dialog", { name: "Seguidores" });
+  await expect(dialog).toBeVisible();
+  // El perfil sigue detrás de la ventana.
+  await expect(page.getByRole("heading", { name: /ana_plays/i }).first()).toBeAttached();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL(/\/es\/u\/ana_plays$/);
+});
+
+test("el link directo a seguidores muestra la página completa", async ({ page }) => {
+  await page.goto("/es/u/ana_plays/followers");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1, name: "Seguidores" })).toBeVisible();
+});

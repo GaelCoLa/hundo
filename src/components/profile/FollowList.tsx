@@ -11,7 +11,9 @@ import { StaggerItem, StaggerList } from "@/components/motion/Stagger";
 
 type Person = { id: string; username: string; display_name: string | null; avatar_url: string | null; helpful_received: number };
 
-export async function FollowList({ username, kind }: { username: string; kind: "followers" | "following" }) {
+/** inModal: dentro de la ventana emergente (sin título propio ni "← volver",
+ * y las pestañas reemplazan la URL en vez de sumar pasos al historial). */
+export async function FollowList({ username, kind, inModal = false }: { username: string; kind: "followers" | "following"; inModal?: boolean }) {
   const [t, supabase] = await Promise.all([getTranslations("follows"), createClient()]);
 
   // RLS ya oculta los perfiles suspendidos: para el visitante "no existen".
@@ -41,29 +43,33 @@ export async function FollowList({ username, kind }: { username: string; kind: "
   return (
     <>
       <header className="flex flex-col gap-3">
-        <Link href={`/u/${profile.username}`} className="self-start text-sm font-semibold text-accent hover:underline">
-          ← @{profile.username}
-        </Link>
-        <h1 className="font-display text-5xl font-black uppercase leading-[0.9]">{t(kind === "followers" ? "followersTitle" : "followingTitle")}</h1>
+        {inModal ? null : (
+          <>
+            <Link href={`/u/${profile.username}`} className="self-start text-sm font-semibold text-accent hover:underline">
+              ← @{profile.username}
+            </Link>
+            <h1 className="font-display text-5xl font-black uppercase leading-[0.9]">{t(kind === "followers" ? "followersTitle" : "followingTitle")}</h1>
+          </>
+        )}
         <nav aria-label={t("tabs")} className="flex gap-2">
-          <Link href={`/u/${profile.username}/followers`} aria-current={kind === "followers" ? "page" : undefined} className={tab(kind === "followers")}>
+          <Link replace={inModal} href={`/u/${profile.username}/followers`} aria-current={kind === "followers" ? "page" : undefined} className={tab(kind === "followers")}>
             {t("followersTab")}
           </Link>
-          <Link href={`/u/${profile.username}/following`} aria-current={kind === "following" ? "page" : undefined} className={tab(kind === "following")}>
+          <Link replace={inModal} href={`/u/${profile.username}/following`} aria-current={kind === "following" ? "page" : undefined} className={tab(kind === "following")}>
             {t("followingTab")}
           </Link>
         </nav>
       </header>
 
       {people.length === 0 ? (
-        <p className="rounded-[20px] bg-surface p-6 text-soft">{t(kind === "followers" ? "noFollowers" : "noFollowing", { username: profile.username })}</p>
+        <p className={`rounded-[20px] p-6 text-soft ${inModal ? "bg-bg/60" : "bg-surface"}`}>{t(kind === "followers" ? "noFollowers" : "noFollowing", { username: profile.username })}</p>
       ) : (
         <StaggerList className="flex flex-col gap-2">
           {people.map((p) => (
             <StaggerItem key={p.id}>
               <Link
                 href={`/u/${p.username}`}
-                className="flex items-center gap-4 rounded-[14px] bg-surface p-3 transition duration-200 hover:translate-x-1 hover:ring-2 hover:ring-line"
+                className={`flex items-center gap-4 rounded-[14px] p-3 transition duration-200 hover:translate-x-1 hover:ring-2 hover:ring-line ${inModal ? "bg-bg/60" : "bg-surface"}`}
               >
                 <Avatar username={p.username} ownerId={p.id} avatarPath={p.avatar_url} size={44} />
                 <span className="flex min-w-0 grow flex-col">

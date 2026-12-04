@@ -46,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
+export default async function LocaleLayout({ children, modal }: LayoutProps<"/[locale]">) {
   const lang = await locale();
   return (
     <html
@@ -58,6 +58,8 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
           <MotionProvider>
             <SiteHeader />
             {children}
+            {/* Ventanas emergentes (notificaciones, seguidores): ver la carpeta @modal. */}
+            {modal}
           </MotionProvider>
         </NextIntlClientProvider>
         {/* Estadísticas de visitas de Vercel (sin cookies). Se activan en el panel de Vercel. */}

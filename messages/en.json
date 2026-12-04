@@ -446,5 +446,8 @@
     "deleteBody": "You can delete your account at any time from Settings. Your profile, ratings and reviews, votes, follows and Top 5 are deleted, and it can't be undone.",
     "settingsHint": "To edit your profile or delete your account:",
     "settingsLink": "go to Settings"
+  },
+  "common": {
+    "close": "Close"
   }
 }

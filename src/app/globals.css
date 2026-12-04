@@ -222,3 +222,30 @@ body {
     }
   }
 }
+
+/* Ventanas emergentes: la del medio crece con un pequeño rebote; el panel de
+   notificaciones baja desde la cabecera. En el celular las dos suben desde abajo. */
+@theme {
+  --animate-modal-in: modal-in 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-panel-in: panel-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+    }
+  }
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(-12px) scale(0.98);
+    }
+  }
+}
+dialog::backdrop {
+  animation: backdrop-fade 0.25s ease both;
+}
+@keyframes backdrop-fade {
+  from {
+    opacity: 0;
+  }
+}
