@@ -94,3 +94,11 @@ test("en la página completa de seguidores, la pestaña Seguidos no abre una ven
   await expect(page).toHaveURL(/\/es\/u\/ana_plays\/following/);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+
+test("después de cambiar de idioma no quedan links con el idioma repetido", async ({ page }) => {
+  // Regresión: la página anterior quedaba oculta en memoria con links /en/en/...
+  await page.goto("/es/u/ana_plays");
+  await page.getByRole("navigation", { name: "Idioma" }).getByRole("link", { name: "en", exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/u\/ana_plays$/);
+  await expect(page.locator('a[href^="/en/en/"], a[href^="/es/en/"], a[href^="/en/es/"]')).toHaveCount(0);
+});
