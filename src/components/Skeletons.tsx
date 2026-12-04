@@ -1,7 +1,8 @@
 // "Esqueletos" de carga: siluetas con la forma del contenido que va a aparecer
 // (portada, títulos, filas), latiendo suave. Se usan como fallback de <Suspense>
 // mientras llegan los datos, en vez de rectángulos grises sin forma.
-const block = "animate-pulse rounded-[14px] bg-surface";
+// skeleton: un brillo que recorre el bloque mientras carga (ver globals.css).
+const block = "skeleton rounded-[14px] bg-surface";
 
 export function GameSkeleton() {
   return (

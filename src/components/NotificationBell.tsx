@@ -17,13 +17,13 @@ export async function NotificationBell({ userId }: { userId: string }) {
     <Link
       href="/notifications"
       aria-label={unread > 0 ? t("bellUnread", { count: unread }) : t("bell")}
-      className="relative flex size-11 items-center justify-center rounded-[10px] bg-surface text-soft hover:text-ink"
+      className="btn-pop relative flex size-11 items-center justify-center rounded-[10px] bg-surface text-soft hover:text-ink"
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className={`size-5 origin-top ${unread > 0 ? "animate-wiggle motion-reduce:animate-none" : ""}`} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
         <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0" />
       </svg>
       {unread > 0 ? (
-        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-accent-ink">
+        <span className="absolute -right-1 -top-1 flex h-5 animate-pop-in min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-accent-ink">
           {unread > 9 ? "9+" : unread}
         </span>
       ) : null}

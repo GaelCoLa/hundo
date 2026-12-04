@@ -13,19 +13,37 @@ import { SearchBox } from "./games/SearchBox";
 import { AccountMenu } from "./AccountMenu";
 import { Avatar } from "./Avatar";
 import { NotificationBell } from "./NotificationBell";
+import { HeaderShell } from "./HeaderShell";
+import { NavLinks } from "./NavLinks";
 
 export async function SiteHeader() {
   const t = await getTranslations("nav");
   return (
-    // relative z-10: la cabecera queda por delante de los fondos decorativos de las páginas.
-    <header className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-8 gap-y-4 px-4 py-6 sm:px-8">
+    // La cabecera queda fija arriba al bajar (HeaderShell) y por delante de los fondos decorativos.
+    <HeaderShell>
+    <header className="relative isolate mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-8 gap-y-4 px-4 py-4 sm:px-8">
       <Link href="/" aria-label={t("home")} className="rounded-xl">
         <Logo />
       </Link>
-      <nav className="order-last flex w-full gap-6 text-[15px] font-medium sm:order-none sm:w-auto sm:flex-1">
-        <Link href="/games" className="text-soft hover:text-ink">{t("games")}</Link>
-        <Link href="/reviews" className="text-soft hover:text-ink">{t("reviews")}</Link>
-        <Link href="/players" className="text-soft hover:text-ink">{t("players")}</Link>
+      <nav className="relative isolate order-last -ml-3 flex w-full gap-1 text-[15px] font-medium sm:order-none sm:w-auto sm:flex-1">
+        {/* Lee la URL para marcar la sección actual: dato de cada visita. */}
+        <Suspense
+          fallback={
+            <>
+              <Link href="/games" className="px-3 py-1.5 text-soft">{t("games")}</Link>
+              <Link href="/reviews" className="px-3 py-1.5 text-soft">{t("reviews")}</Link>
+              <Link href="/players" className="px-3 py-1.5 text-soft">{t("players")}</Link>
+            </>
+          }
+        >
+          <NavLinks
+            links={[
+              { href: "/games", label: t("games") },
+              { href: "/reviews", label: t("reviews") },
+              { href: "/players", label: t("players") },
+            ]}
+          />
+        </Suspense>
       </nav>
       <div className="ml-auto flex items-center gap-3 sm:ml-0">
         <div className="hidden md:block">
@@ -40,6 +58,7 @@ export async function SiteHeader() {
         </Suspense>
       </div>
     </header>
+    </HeaderShell>
   );
 }
 

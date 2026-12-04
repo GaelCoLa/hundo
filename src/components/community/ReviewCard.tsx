@@ -41,7 +41,7 @@ export async function ReviewCard({ review: r, viewerId, likedByViewer, path, sho
       style={{ "--cat": category.color } as React.CSSProperties}
       className="group relative flex flex-col gap-3 overflow-hidden rounded-[22px] bg-surface p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_60px_-30px_var(--cat)]"
     >
-      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-[var(--cat)] opacity-70 transition-all duration-300 group-hover:w-1.5 group-hover:opacity-100" />
+      <span aria-hidden="true" className="absolute inset-y-0 left-0 z-10 w-1 bg-[var(--cat)] opacity-70 transition-all duration-300 group-hover:w-1.5 group-hover:opacity-100" />
       {showGame && r.game ? (
         <Link href={`/games/${r.game.slug}`} className="relative isolate -mx-6 -mt-6 mb-1 flex items-center gap-4 overflow-hidden px-6 py-4 hover:text-accent">
           {/* Fondo: la misma portada, ampliada y borrosa. */}
