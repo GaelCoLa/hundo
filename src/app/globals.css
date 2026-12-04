@@ -249,3 +249,13 @@ dialog::backdrop {
     opacity: 0;
   }
 }
+
+/* La rayita amarilla debajo de los títulos de página crece de izquierda a derecha. */
+@theme {
+  --animate-grow-x: grow-x 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}

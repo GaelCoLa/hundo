@@ -12,6 +12,7 @@ import { parseBefore } from "@/lib/community";
 import { getScaleCategory } from "@/lib/scale";
 import { Cover } from "@/components/games/Cover";
 import { StaggerItem, StaggerList } from "@/components/motion/Stagger";
+import { PageTitle } from "@/components/motion/PageTitle";
 
 const PER_PAGE = 20;
 type SearchParams = PageProps<"/[locale]/feed">["searchParams"];
@@ -29,7 +30,7 @@ export default async function FeedPage({ searchParams }: PageProps<"/[locale]/fe
   const t = await getTranslations("feed");
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 pb-20 pt-6 sm:px-8 sm:pt-10">
-      <h1 className="font-display text-6xl font-black uppercase leading-[0.9]">{t("title")}</h1>
+      <PageTitle text={t("title")} />
       <Suspense fallback={<div className="h-96 rounded-[20px] bg-surface" aria-busy="true" />}>
         <Feed searchParams={searchParams} />
       </Suspense>

@@ -13,12 +13,13 @@ import { Link } from "@/i18n/navigation";
 import { getGenres, getMostReviewed, getTopRated } from "@/lib/explore";
 import { parseDecade, pickGenre, rankWithTies } from "@/lib/community";
 import { LinkPending } from "@/components/LinkPending";
+import { PageTitle } from "@/components/motion/PageTitle";
 
 export default async function GamesPage({ searchParams }: PageProps<"/[locale]/games">) {
   const t = await getTranslations("search");
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pb-20 pt-6 sm:px-8 sm:pt-10">
-      <h1 className="font-display text-6xl font-black uppercase leading-[0.9]">{t("title")}</h1>
+      <PageTitle text={t("title")} />
       <Suspense fallback={<ResultsSkeleton />}>
         <Results searchParams={searchParams} />
       </Suspense>

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { PageTitle } from "@/components/motion/PageTitle";
 
 const SECTIONS = ["collect", "use", "google", "services", "cookies", "public", "delete"] as const;
 
@@ -17,7 +18,7 @@ export default function PrivacyPage() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 pb-20 pt-6 sm:px-8 sm:pt-10">
       <header className="flex flex-col gap-5">
-        <h1 className="font-display text-6xl font-black uppercase leading-[0.9]">{t("title")}</h1>
+        <PageTitle text={t("title")} />
         <p className="text-lg leading-relaxed text-soft">{t("intro")}</p>
         <p className="text-sm text-muted">{t("updated")}</p>
       </header>

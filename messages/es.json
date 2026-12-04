@@ -273,7 +273,9 @@
     "following": "Siguiendo",
     "followers": "{count, plural, one {seguidor} other {seguidores}}",
     "followingCount": "Sigue a {count, plural, one {# jugador} other {# jugadores}}",
-    "failed": "No se pudo. Probá de nuevo."
+    "failed": "No se pudo. Probá de nuevo.",
+    "readMore": "Leer más",
+    "readLess": "Leer menos"
   },
   "reviewsPage": {
     "title": "Reseñas",

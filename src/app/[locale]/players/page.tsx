@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { escapeLike, usernameQuery } from "@/lib/community";
 import { PlayerRow, type PlayerSummary } from "@/components/community/PlayerRow";
 import { StaggerItem, StaggerList } from "@/components/motion/Stagger";
+import { PageTitle } from "@/components/motion/PageTitle";
 
 type SearchParams = PageProps<"/[locale]/players">["searchParams"];
 
@@ -16,7 +17,7 @@ export default async function PlayersPage({ searchParams }: PageProps<"/[locale]
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 pb-20 pt-6 sm:px-8 sm:pt-10">
       <header className="flex flex-col gap-2">
-        <h1 className="font-display text-6xl font-black uppercase leading-[0.9]">{t("title")}</h1>
+        <PageTitle text={t("title")} />
         <p className="text-soft">{t("subtitle")}</p>
       </header>
       <Suspense fallback={<ListSkeleton rows={6} />}>

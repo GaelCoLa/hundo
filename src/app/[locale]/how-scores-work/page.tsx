@@ -2,6 +2,7 @@
 // es parte de la confianza: cualquiera puede ver por qué un troll no mueve la nota.
 import { useTranslations } from "next-intl";
 import { ScaleBar } from "@/components/ScaleBar";
+import { PageTitle } from "@/components/motion/PageTitle";
 
 const RULES = [
   { title: "rule1Title", body: "rule1Body" },
@@ -14,7 +15,7 @@ export default function HowScoresWorkPage() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 pb-20 pt-6 sm:px-8 sm:pt-10">
       <header className="flex flex-col gap-5">
-        <h1 className="font-display text-6xl font-black uppercase leading-[0.9]">{t("title")}</h1>
+        <PageTitle text={t("title")} />
         <p className="text-lg leading-relaxed text-soft">{t("intro")}</p>
       </header>
       {/* Las tres reglas se aplican en este orden, por eso van numeradas. */}

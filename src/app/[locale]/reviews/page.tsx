@@ -12,6 +12,7 @@ import { fetchReviews, fetchViewerLikes } from "@/lib/reviews-server";
 import { ReviewCard } from "@/components/community/ReviewCard";
 import { StaggerItem, StaggerList } from "@/components/motion/Stagger";
 import { LinkPending } from "@/components/LinkPending";
+import { PageTitle } from "@/components/motion/PageTitle";
 
 const PER_PAGE = 20;
 type SearchParams = PageProps<"/[locale]/reviews">["searchParams"];
@@ -21,7 +22,7 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/[locale]
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 pb-20 pt-6 sm:px-8 sm:pt-10">
       <header className="flex flex-col gap-2">
-        <h1 className="font-display text-6xl font-black uppercase leading-[0.9]">{t("title")}</h1>
+        <PageTitle text={t("title")} />
         <p className="text-soft">{t("subtitle")}</p>
       </header>
       <Suspense fallback={<ListSkeleton rows={4} />}>
