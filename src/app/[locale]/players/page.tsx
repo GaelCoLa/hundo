@@ -68,13 +68,15 @@ async function Players({ searchParams }: { searchParams: SearchParams }) {
     // votó como "útil").
     const { data } = term === null ? { data: [] } : await supabase
       .from("profiles")
-      .select("username, helpful_received, ratings!ratings_user_id_fkey(count)")
+      .select("id, username, avatar_url, helpful_received, ratings!ratings_user_id_fkey(count)")
       .ilike("username", `${escapeLike(term ?? "")}%`)
       .order("username")
       .limit(20)
-      .returns<{ username: string; helpful_received: number; ratings: { count: number }[] }[]>();
+      .returns<{ id: string; username: string; avatar_url: string | null; helpful_received: number; ratings: { count: number }[] }[]>();
     const players: PlayerSummary[] = (data ?? []).map((p) => ({
+      id: p.id,
       username: p.username,
+      avatarUrl: p.avatar_url,
       helpfulReceived: p.helpful_received,
       ratingsCount: p.ratings[0]?.count ?? 0,
     }));
@@ -101,8 +103,20 @@ async function Players({ searchParams }: { searchParams: SearchParams }) {
     supabase.rpc("top_players", { p_order: "active", p_limit: 20 }),
   ]);
   type Row = { username: string; helpful_received: number; ratings_count: number };
-  const toSummary = (rows: Row[] | null): PlayerSummary[] =>
-    (rows ?? []).map((r) => ({ username: r.username, helpfulReceived: r.helpful_received, ratingsCount: r.ratings_count }));
+  const rows = [...((helpful.data as Row[] | null) ?? []), ...((active.data as Row[] | null) ?? [])];
+  // top_players no trae la foto: la buscamos en una sola consulta para todos.
+  const { data: pics } = rows.length
+    ? await supabase.from("profiles").select("id, username, avatar_url").in("username", [...new Set(rows.map((r) => r.username))])
+    : { data: [] };
+  const byName = new Map((pics ?? []).map((p) => [p.username, p]));
+  const toSummary = (list: Row[] | null): PlayerSummary[] =>
+    (list ?? []).map((r) => ({
+      id: byName.get(r.username)?.id ?? "",
+      username: r.username,
+      avatarUrl: byName.get(r.username)?.avatar_url ?? null,
+      helpfulReceived: r.helpful_received,
+      ratingsCount: r.ratings_count,
+    }));
 
   return (
     <>
