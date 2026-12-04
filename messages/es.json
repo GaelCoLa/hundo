@@ -420,7 +420,8 @@
     "monthLocale": "es",
     "shareStats": "{count, plural, one {# juego} other {# juegos}} · {hours} h",
     "link": "Su año en Hundo",
-    "linkOwn": "Tu año en Hundo"
+    "linkOwn": "Tu año en Hundo",
+    "undatedNote": "{count, plural, one {# juego no tiene} other {# juegos no tienen}} fecha de finalización: {count, plural, one {cuenta} other {cuentan}} en el año en que {count, plural, one {lo} other {los}} calificaste. Podés agregarla al editar la calificación."
   },
   "errorPage": {
     "title": "Algo salió mal",

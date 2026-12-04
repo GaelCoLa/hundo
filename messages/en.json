@@ -420,7 +420,8 @@
     "monthLocale": "en",
     "shareStats": "{count, plural, one {# game} other {# games}} · {hours} h",
     "link": "Their year on Hundo",
-    "linkOwn": "Your year on Hundo"
+    "linkOwn": "Your year on Hundo",
+    "undatedNote": "{count, plural, one {# game has} other {# games have}} no finish date: {count, plural, one {it counts} other {they count}} in the year you rated {count, plural, one {it} other {them}}. You can add it when editing the rating."
   },
   "errorPage": {
     "title": "Something went wrong",

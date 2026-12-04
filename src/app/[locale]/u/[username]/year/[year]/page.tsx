@@ -93,6 +93,15 @@ async function Year({ params }: { params: Props["params"] }) {
               </div>
             ))}
           </dl>
+          {stats.undated > 0 ? (
+            // Aclaración: sin fecha de finalización, un juego cuenta en el año en que se calificó.
+            <p className="flex items-start gap-2 rounded-[16px] border border-line/70 bg-surface/50 px-4 py-3 text-sm text-soft backdrop-blur-xl">
+              <span aria-hidden="true" className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-xs font-black text-accent">
+                i
+              </span>
+              {t("undatedNote", { count: stats.undated })}
+            </p>
+          ) : null}
 
           {best ? (
             <section aria-labelledby="goty" className="flex flex-col gap-4 rounded-[28px] bg-surface/70 p-6 backdrop-blur-xl sm:flex-row sm:items-center sm:gap-8 sm:p-8">

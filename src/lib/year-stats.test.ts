@@ -62,6 +62,20 @@ describe("computeYearStats", () => {
   });
 });
 
+describe("computeYearStats undated", () => {
+  test("cuenta los juegos del año que no tienen fecha de finalización", () => {
+    const stats = computeYearStats(
+      [
+        item({ slug: "a", finishedOn: "2026-03-10" }),
+        item({ slug: "b", finishedOn: null, createdAt: "2026-11-20T00:00:00Z" }),
+        item({ slug: "c", finishedOn: null, createdAt: "2025-11-20T00:00:00Z" }),
+      ],
+      2026,
+    );
+    expect(stats.undated).toBe(1);
+  });
+});
+
 describe("parseYear", () => {
   const now = new Date("2026-11-27T12:00:00Z");
   test("un año entre 1970 y el actual", () => {

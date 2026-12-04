@@ -21,6 +21,8 @@ export type YearStats = {
   topGenre: string | null;
   byMonth: number[]; // 12 posiciones: enero = 0
   top3: YearItem[];
+  /** Juegos de este año sin fecha de finalización (cuentan por cuándo se calificaron). */
+  undated: number;
 };
 
 /** Año y mes (0-11) que le corresponden a un juego. */
@@ -60,6 +62,7 @@ export function computeYearStats(items: YearItem[], year: number): YearStats {
     topGenre,
     byMonth,
     top3: ranked.slice(0, 3),
+    undated: inYear.filter((x) => !x.item.finishedOn).length,
   };
 }
 
