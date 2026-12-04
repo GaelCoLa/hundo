@@ -10,10 +10,17 @@ export function ExpandableText({ text, className = "" }: { text: string; classNa
   const [open, setOpen] = useState(false);
   const [overflows, setOverflows] = useState(false);
 
-  // Medimos después de dibujar: si el texto recortado es más alto que lo que se ve, sobra.
+  // ¿El texto recortado es más alto que lo que se ve? Lo volvemos a medir cada
+  // vez que cambia de tamaño: al abrir los spoilers (antes medía 0), al cambiar
+  // el ancho de la ventana o cuando termina de cargar la fuente.
   useEffect(() => {
     const el = ref.current;
-    if (el) setOverflows(el.scrollHeight > el.clientHeight + 2);
+    if (!el) return;
+    const measure = () => setOverflows(el.scrollHeight > el.clientHeight + 2);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [text]);
 
   return (

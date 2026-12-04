@@ -70,3 +70,27 @@ test("el link directo a seguidores muestra la página completa", async ({ page }
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1, name: "Seguidores" })).toBeVisible();
 });
+
+test("la ventana de seguidores se puede abrir y cerrar dos veces seguidas", async ({ page }) => {
+  // Regresión: al reabrirla quedaba abierta pero sin fondo ni Escape (Next guarda la página oculta).
+  await page.goto("/es/u/ana_plays");
+  const link = page.getByRole("link", { name: /seguidor/i }).first();
+  const dialog = page.getByRole("dialog", { name: "Seguidores" });
+  for (let i = 0; i < 2; i++) {
+    await link.click();
+    await expect(dialog).toBeVisible();
+    await expect.poll(() => dialog.evaluate((d) => d.matches(":modal"))).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(page).toHaveURL(/\/es\/u\/ana_plays$/);
+  }
+  // El foco vuelve al link que abrió la ventana.
+  await expect(link).toBeFocused();
+});
+
+test("en la página completa de seguidores, la pestaña Seguidos no abre una ventana", async ({ page }) => {
+  await page.goto("/es/u/ana_plays/followers");
+  await page.getByRole("link", { name: "Siguiendo" }).click();
+  await expect(page).toHaveURL(/\/es\/u\/ana_plays\/following/);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});

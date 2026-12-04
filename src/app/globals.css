@@ -314,3 +314,14 @@ dialog::backdrop {
     transform: translateX(100%);
   }
 }
+
+/* Reserva siempre el lugar de la barra de desplazamiento: al abrir una ventana
+   emergente (que traba el desplazamiento) la página no salta de costado. */
+html {
+  scrollbar-gutter: stable;
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog::backdrop {
+    animation: none;
+  }
+}

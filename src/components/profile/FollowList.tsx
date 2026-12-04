@@ -1,7 +1,7 @@
 // Lista de seguidores o de seguidos de un jugador, con links a cada perfil.
 // La usan /u/<usuario>/followers y /u/<usuario>/following.
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isTopReviewer } from "@/lib/community";
@@ -14,7 +14,7 @@ type Person = { id: string; username: string; display_name: string | null; avata
 /** inModal: dentro de la ventana emergente (sin título propio ni "← volver",
  * y las pestañas reemplazan la URL en vez de sumar pasos al historial). */
 export async function FollowList({ username, kind, inModal = false }: { username: string; kind: "followers" | "following"; inModal?: boolean }) {
-  const [t, supabase] = await Promise.all([getTranslations("follows"), createClient()]);
+  const [t, supabase, lang] = await Promise.all([getTranslations("follows"), createClient(), getLocale()]);
 
   // RLS ya oculta los perfiles suspendidos: para el visitante "no existen".
   const { data: profile } = await supabase.from("profiles").select("id, username").eq("username", username.toLowerCase()).maybeSingle();
@@ -52,12 +52,22 @@ export async function FollowList({ username, kind, inModal = false }: { username
           </>
         )}
         <nav aria-label={t("tabs")} className="flex gap-2">
-          <Link replace={inModal} href={`/u/${profile.username}/followers`} aria-current={kind === "followers" ? "page" : undefined} className={tab(kind === "followers")}>
-            {t("followersTab")}
-          </Link>
-          <Link replace={inModal} href={`/u/${profile.username}/following`} aria-current={kind === "following" ? "page" : undefined} className={tab(kind === "following")}>
-            {t("followingTab")}
-          </Link>
+          {(["followers", "following"] as const).map((k) => {
+            const label = t(k === "followers" ? "followersTab" : "followingTab");
+            const path = `/u/${profile.username}/${k}`;
+            // En la ventana emergente, Link (reemplaza la URL sin sumar historial).
+            // En la página completa, un <a> común: con Link, Next abriría la otra
+            // pestaña como ventana emergente encima de esta página.
+            return inModal ? (
+              <Link key={k} replace href={path} aria-current={kind === k ? "page" : undefined} className={tab(kind === k)}>
+                {label}
+              </Link>
+            ) : (
+              <a key={k} href={`/${lang}${path}`} aria-current={kind === k ? "page" : undefined} className={tab(kind === k)}>
+                {label}
+              </a>
+            );
+          })}
         </nav>
       </header>
 

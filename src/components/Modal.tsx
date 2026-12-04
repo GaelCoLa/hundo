@@ -7,7 +7,7 @@
 //
 // Usamos <dialog> del navegador: atrapa el foco del teclado adentro, cierra con
 // Escape y pone el resto de la página "inerte" para los lectores de pantalla.
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -24,14 +24,25 @@ export function Modal({ children, title, variant = "center" }: Props) {
   const router = useRouter();
   const t = useTranslations("common");
 
-  useEffect(() => {
+  // Next no desmonta la ventana al cerrarla: la guarda oculta (para volver
+  // rápido) y la vuelve a mostrar al reabrirla. Por eso, cada vez que se muestra,
+  // la abrimos de cero como "modal", y cada vez que se oculta, la cerramos de
+  // verdad y devolvemos el foco al link que la abrió.
+  useLayoutEffect(() => {
     const dialog = ref.current;
-    if (dialog && !dialog.open) dialog.showModal();
+    if (!dialog) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (!dialog.matches(":modal")) {
+      if (dialog.open) dialog.close();
+      dialog.showModal();
+    }
     // Mientras está abierta, la página de atrás no se desplaza.
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
+      if (dialog.open) dialog.close();
+      opener?.focus();
     };
   }, []);
 
