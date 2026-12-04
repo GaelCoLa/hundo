@@ -52,9 +52,9 @@
     "rule1Title": "Only real accounts count",
     "rule1Body": "A rating counts toward a game's community score when its author has a verified email and an account at least 3 days old. Every rating still shows on its author's profile.",
     "rule2Title": "Extremes are trimmed",
-    "rule2Body": "We sort the counted ratings, drop the highest 10% and the lowest 10% (and always at least the single highest and lowest score), and average the rest. That way neither a wave of 1s or 100s nor one extreme vote on a game with few ratings moves it much.",
+    "rule2Body": "We sort the counted ratings, drop the highest 10% and the lowest 10%, and average the rest. That way neither a wave of 1s or 100s nor a single extreme vote moves the score much.",
     "rule3Title": "No score without enough votes",
-    "rule3Body": "A game needs at least 5 counted ratings before it shows a community score or appears in rankings.",
+    "rule3Body": "A game needs at least 10 counted ratings before it shows a community score or appears in rankings. That way a small group of friends can't make up (or sink) a game's score.",
     "scaleTitle": "The scale"
   },
   "comingSoon": {
@@ -317,7 +317,7 @@
     "topRated": "Top rated",
     "byGenre": "Filter by genre",
     "allGenres": "All",
-    "emptyTopRated": "No game has reached 5 valid ratings yet, the minimum for a community score.",
+    "emptyTopRated": "No game has reached 10 valid ratings yet, the minimum for a community score.",
     "why": "Why?",
     "mostReviewed": "Most reviewed",
     "emptyMostReviewed": "No reviews yet.",

@@ -1,15 +1,13 @@
 // La tarjeta de la nota de la comunidad (maqueta "Mix"): anillo con la nota,
 // su categoría, la distribución "cómo lo calificaron" y tres datos.
-// Sin 5 votos válidos no hay nota: lo decimos en vez de mostrar un número engañoso.
+// Sin 10 votos válidos no hay nota: lo decimos en vez de mostrar un número engañoso.
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ScoreRing } from "@/components/ScoreRing";
 import { getScaleCategory, SCALE } from "@/lib/scale";
-import type { GameRow } from "@/lib/games";
+import { MIN_VALID_VOTES, type GameRow } from "@/lib/games";
 import { getGenreRank } from "@/lib/explore";
 import { Reveal } from "@/components/motion/Reveal";
-
-const MIN_VOTES = 5;
 
 export async function CommunityScoreCard({ game }: { game: GameRow }) {
   const t = await getTranslations("game");
@@ -49,7 +47,7 @@ export async function CommunityScoreCard({ game }: { game: GameRow }) {
         <div className="flex flex-col gap-2">
           <p className="font-display text-4xl font-black uppercase leading-none">{t("notEnough")}</p>
           <p className="text-sm text-soft">
-            {t("needMore", { count: MIN_VOTES - game.validRatingsCount })}{" "}
+            {t("needMore", { count: MIN_VALID_VOTES - game.validRatingsCount })}{" "}
             <Link href="/how-scores-work" className="font-semibold text-accent underline underline-offset-4">
               {t("why")}
             </Link>

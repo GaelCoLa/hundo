@@ -41,6 +41,13 @@ export type GameRecord = {
   score_distribution: number[];
 };
 
+/**
+ * Calificaciones válidas que necesita un juego para tener nota de la comunidad.
+ * Tiene que coincidir con refresh_game_stats y list_genres en la base
+ * (migración 20261204000001_min_valid_10.sql).
+ */
+export const MIN_VALID_VOTES = 10;
+
 export const GAME_COLUMNS =
   "id, slug, name, cover_image_id, release_year, genres, developers, summary, igdb_synced_at, community_score, valid_ratings_count, ratings_count, reviews_count, avg_hours, score_distribution";
 

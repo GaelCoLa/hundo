@@ -9,11 +9,12 @@ begin;
 -- Juegos de ranking SIN calificaciones (el trigger nunca les recalcula la nota):
 -- la nota y los votos se fijan a mano.
 insert into public.games (id, slug, name, igdb_synced_at, genres, community_score, valid_ratings_count) values
-  (999100001, 'q-a', 'A', now(), '{Shooter,Horror}', 90, 5),
-  (999100002, 'q-b', 'B', now(), '{Shooter}', 80, 6),
-  (999100003, 'q-c', 'C', now(), '{Shooter}', 80, 5),
+  (999100001, 'q-a', 'A', now(), '{Shooter,Horror}', 90, 10),
+  (999100002, 'q-b', 'B', now(), '{Shooter}', 80, 11),
+  (999100003, 'q-c', 'C', now(), '{Shooter}', 80, 10),
   (999100004, 'q-d', 'D', now(), '{Horror}', null, 2),
-  (999100005, 'q-e', 'E', now(), '{}', 70, 5);
+  (999100005, 'q-e', 'E', now(), '{}', 70, 10),
+  (999100006, 'q-g', 'G', now(), '{Q-Genero-Test}', 85, 9);
 
 do $$
 declare r record;
@@ -26,6 +27,7 @@ begin
   assert (select count(*) from public.genre_rank(999100005)) = 0, 'sin generos no hay puesto';
   assert exists (select 1 from public.list_genres() where genre = 'Shooter' and games = 3), 'Shooter tiene 3 juegos con nota';
   assert exists (select 1 from public.list_genres() where genre = 'Horror' and games = 1), 'Horror cuenta solo A (D no tiene nota)';
+  assert not exists (select 1 from public.list_genres() where genre = 'Q-Genero-Test'), 'con 9 votos validos el juego no cuenta para los generos';
 end $$;
 
 -- Destacados: calificaciones de los últimos 30 días.
